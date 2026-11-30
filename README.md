@@ -35,6 +35,7 @@ Publishing setup follows [GitHub’s Pages documentation](https://docs.github.co
 | `web/main.js` | Publication search, citation copy, Doppler illustration |
 | `scripts/build.py` | Generates the four complete HTML pages and bibliography |
 | `assets/` | Local photographs, diagrams, chart, and CV PDF for viewing in a new tab |
+| `projects/<slug>/` | Self-contained research project webpages and their own assets, copied unchanged during the build; see [projects/README.md](projects/README.md) |
 
 After editing, run the build and check commands. Push source changes to `main`; the workflow generates the published HTML. Generated `dist/` and temporary files are ignored by Git.
 

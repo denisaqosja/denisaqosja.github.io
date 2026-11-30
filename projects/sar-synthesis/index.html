@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A research project exploring diffusion-based SAR image synthesis, memorization, and synthetic augmentation for classification.">
+  <meta name="color-scheme" content="light">
+  <title>SAR Image Synthesis with Diffusion Models</title>
+  <style>
+    :root { color-scheme:light; --bg:#F8F9F7; --panel:#fff; --text:#292F2B; --muted:#5C685F; --accent:#486951; --line:#D9E0D9; --tint:#EDF2EC; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font:1.0625rem/1.7 system-ui,sans-serif; }
+    a { color:var(--accent); text-underline-offset:.22em; }
+    a:hover { text-decoration-thickness:2px; }
+    a:focus-visible, .figure-scroll:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+    .wrap { width:min(90%, 896px); margin-inline:auto; padding-bottom:2rem; }
+    .hero { display:flex; flex-direction:column; align-items:center; gap:2rem; padding-block:clamp(2.5rem,5vw,4rem) 2.5rem; text-align:center; }
+    .hero > div { width:100%; max-width:56rem; }
+    h1,h2,h3,p,figure { margin:0; }
+    h1 { font-size:clamp(2rem,4.5vw,3rem); line-height:1.15; font-weight:650; letter-spacing:-.035em; text-wrap:balance; }
+    h2 { font-size:clamp(1.875rem,3vw,2.125rem); line-height:1.25; font-weight:650; letter-spacing:-.025em; text-align:center; text-wrap:balance; }
+    .lede { margin:1.25rem auto 0; max-width:60ch; color:var(--muted); font-size:1.125rem; }
+    .project-author { margin-top:1rem; }
+    .project-venue { margin-top:.35rem; color:var(--muted); font-size:.9375rem; }
+    .project-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.65rem; margin-top:1rem; }
+    .project-links a { padding:.35rem .85rem; border:1px solid var(--line); border-radius:2rem; background:var(--panel); font-size:.9375rem; font-weight:600; text-decoration:none; }
+    .project-links a:hover { background:var(--tint); border-color:var(--accent); }
+    .illustration, .research-figure { width:min(100%, var(--figure-width, 896px)); min-width:0; margin-inline:auto; padding:.75rem; border:1px solid var(--line); border-radius:.65rem; background:var(--panel); text-align:left; }
+    .illustration { --figure-width:520px; margin-bottom:clamp(2rem,4vw,2.75rem); }
+    #generation > .research-figure { --figure-width:860px; }
+    #model-memorization > .research-figure { --figure-width:800px; }
+    .illustration img, .research-figure img { display:block; width:100%; height:auto; }
+    .illustration > a, .research-figure a { display:block; }
+    figcaption { margin:.9rem .15rem 0; color:var(--muted); font-size:.875rem; line-height:1.6; max-width:85ch; }
+    .research-figure figcaption a { display:inline; }
+    .section { display:flex; flex-direction:column; align-items:center; gap:1.5rem; min-width:0; padding-block:clamp(2rem,4vw,2.75rem); border-top:1px solid var(--line); scroll-margin-top:1.5rem; }
+    .section > * { min-width:0; max-width:100%; }
+    .copy { width:100%; max-width:75ch; text-align:left; }
+    #abstract .copy { text-align:justify; }
+    .copy p + p { margin-top:1.1rem; }
+    .research-figure--chart { --figure-width:525px; }
+    .research-figure--tsne { --figure-width:450px; }
+    .subsection { width:100%; padding-block:2rem 0; }
+    .subsection h3 { font-size:clamp(1.375rem,2.5vw,1.625rem); line-height:1.3; font-weight:630; letter-spacing:-.015em; text-align:center; text-wrap:balance; }
+    .result-highlights { display:grid; width:min(100%, 575px); grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin:0 auto; font-size:.875rem; line-height:1.5; }
+    .result-highlights > div { border:1px solid var(--line); border-radius:.65rem; background:var(--tint); padding:.85rem 1rem; }
+    dt { color:var(--accent); font-weight:650; }
+    dd { margin:.35rem 0 0; color:var(--muted); }
+    .result-highlights strong { display:block; color:var(--accent); font-size:1.375rem; line-height:1.3; margin-bottom:.2rem; }
+    .accuracy-table-scroll { width:min(100%, 625px); margin-inline:auto; }
+    .accuracy-table { width:100%; min-width:32rem; font-size:.875rem; border-collapse:collapse; background:var(--panel); }
+    .accuracy-table caption { text-align:left; font-weight:650; margin-bottom:.75rem; }
+    .accuracy-table th, .accuracy-table td { padding:.5rem .6rem; border:1px solid var(--line); text-align:left; }
+    .accuracy-table thead th { color:var(--accent); background:var(--tint); }
+    .accuracy-table tbody th { font-weight:500; }
+    .accuracy-table tr > :not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; }
+    .figure-scroll { overflow-x:auto; max-width:100%; }
+    .class-images { width:100%; min-width:36rem; border-collapse:separate; border-spacing:.4rem; table-layout:fixed; }
+    .class-images th { text-align:left; font-size:.875rem; }
+    .class-images th:first-child { width:4.2rem; }
+    .class-images th:nth-child(2) { width:13%; }
+    .generated-samples { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.3rem; }
+    .angle-images { display:grid; gap:.8rem; min-width:32rem; }
+    .angle-panel { display:grid; grid-template-columns:4.2rem minmax(0,1fr); align-items:stretch; }
+    .angle-labels { grid-column:2; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); text-align:center; font-size:.875rem; }
+    .class-labels { display:grid; grid-template-rows:repeat(2,1fr); align-items:center; font-size:.875rem; font-weight:650; }
+    .angle-image { grid-column:2; }
+    @media (max-width:40rem) {
+      .wrap { width:calc(100% - 2rem); }
+      .hero { gap:2rem; padding-bottom:2.5rem; }
+      .section { gap:1.5rem; }
+      .result-highlights > div { padding:.7rem; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">SAR Image Synthesis with Diffusion Models</h1>
+        <p class="lede">Leveraging diffusion models to overcome data scarcity in SAR target recognition.</p>
+        <p class="project-author"><a href="https://denisaqosja.github.io/">Denisa Qosja</a></p>
+        <p class="project-venue">2024 IEEE Radar Conference (RadarConf24)</p>
+        <nav class="project-links" aria-label="Project resources">
+          <a href="https://ieeexplore.ieee.org/document/10549257/">Paper</a>
+          <a href="citation.bib" download>BibTeX</a>
+        </nav>
+      </div>
+    </section>
+    <section class="section" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <div class="copy">
+        <p>The limited availability of large-scale, labelled Synthetic Aperture Radar (SAR) datasets poses a significant challenge for the development and generalization of deep learning-based target recognition algorithms. The high cost of data acquisition further limits the coverage of different target classes, observation geometries and environmental conditions.</p>
+        <p>In this project, we investigate the adaptation of Denoising Diffusion Probabilistic Models (DDPMs) to the SAR domain, enabling the synthesis of high-fidelity and diverse SAR images conditioned on target class and azimuth angle. Particular attention is given to the analysis of generated samples, investigating their similarity to measured training data to assess whether the model generates novel target signatures rather than memorizing existing samples.</p>
+        <p>Beyond image synthesis, we investigate the effectiveness of diffusion-generated data as a data augmentation strategy for SAR target classification, evaluating its impact on the classification performance of a ConvNeXt-based architecture on measured SAR images.</p>
+      </div>
+    </section>
+      <figure class="illustration">
+        <a href="figures/ddpm-pipeline.png"><img src="figures/ddpm-pipeline.png" width="1500" height="1128" alt="During training, a class- and timestep-conditioned U-Net predicts added noise. During inference, the U-Net iteratively denoises random noise into a SAR sample."></a>
+        <figcaption>Training and inference pipeline for class-conditioned SAR image synthesis. · <a href="#publications">Qosja et al.</a></figcaption>
+      </figure>
+    <section class="section" id="generation" aria-labelledby="generation-title">
+      <h2 id="generation-title">Generating Synthetic Data</h2>
+      <div class="copy">
+        <p>Denoising Diffusion Probabilistic Models (DDPMs) are adapted to the SAR domain using a U-Net architecture incorporating residual connections and self-attention. Different noise scheduling strategies and conditioning mechanisms are investigated to enable controlled SAR image synthesis based on target class and azimuth angle.</p>
+      </div>
+      <figure class="research-figure">
+        <a href="figures/ddpm-diffusion-process.png"><img src="figures/ddpm-diffusion-process.png" width="2092" height="512" loading="lazy" alt="A sequence of MSTAR images illustrates forward diffusion from a SAR image to Gaussian noise and reverse denoising from noise to a generated SAR image."></a>
+        <figcaption>Illustration of the forward diffusion and reverse denoising processes using SAR imagery.</figcaption>
+      </figure>
+    <section class="section subsection" id="qualitative-results" aria-labelledby="qualitative-results-title">
+      <h3 id="qualitative-results-title">Class-Conditioned Image Generation</h3>
+      <div class="copy">
+        <p>Class-conditioned image generation captures characteristic target signatures and realistic background clutter while preserving intra-class diversity across different target orientations.</p>
+      </div>
+      <figure class="research-figure">
+        <div class="figure-scroll" role="region" aria-label="Class-conditioned images" tabindex="0">
+          <table class="class-images">
+            <thead><tr><th scope="col">Class</th><th scope="col">Ground truth</th><th scope="col">Generated targets</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">2S1</th>
+                <td><a href="figures/class-conditioning/2s1-measured.png"><img src="figures/class-conditioning/2s1-measured.png" width="128" height="128" loading="lazy" alt="Measured 2S1 reference"></a></td>
+                <td><div class="generated-samples">
+                  <a href="figures/class-conditioning/2s1-1.png"><img src="figures/class-conditioning/2s1-1.png" width="389" height="389" loading="lazy" alt="Generated 2S1 sample 1"></a>
+                  <a href="figures/class-conditioning/2s1-2.png"><img src="figures/class-conditioning/2s1-2.png" width="389" height="389" loading="lazy" alt="Generated 2S1 sample 2"></a>
+                  <a href="figures/class-conditioning/2s1-3.png"><img src="figures/class-conditioning/2s1-3.png" width="389" height="389" loading="lazy" alt="Generated 2S1 sample 3"></a>
+                  <a href="figures/class-conditioning/2s1-4.png"><img src="figures/class-conditioning/2s1-4.png" width="389" height="389" loading="lazy" alt="Generated 2S1 sample 4"></a>
+                  <a href="figures/class-conditioning/2s1-5.png"><img src="figures/class-conditioning/2s1-5.png" width="389" height="389" loading="lazy" alt="Generated 2S1 sample 5"></a>
+                  <a href="figures/class-conditioning/2s1-6.png"><img src="figures/class-conditioning/2s1-6.png" width="389" height="389" loading="lazy" alt="Generated 2S1 sample 6"></a>
+                </div></td>
+              </tr>
+              <tr>
+                <th scope="row">BTR70</th>
+                <td><a href="figures/class-conditioning/btr70-measured.png"><img src="figures/class-conditioning/btr70-measured.png" width="128" height="128" loading="lazy" alt="Measured BTR70 reference"></a></td>
+                <td><div class="generated-samples">
+                  <a href="figures/class-conditioning/btr70-1.png"><img src="figures/class-conditioning/btr70-1.png" width="389" height="389" loading="lazy" alt="Generated BTR70 sample 1"></a>
+                  <a href="figures/class-conditioning/btr70-2.png"><img src="figures/class-conditioning/btr70-2.png" width="389" height="389" loading="lazy" alt="Generated BTR70 sample 2"></a>
+                  <a href="figures/class-conditioning/btr70-3.png"><img src="figures/class-conditioning/btr70-3.png" width="389" height="389" loading="lazy" alt="Generated BTR70 sample 3"></a>
+                  <a href="figures/class-conditioning/btr70-4.png"><img src="figures/class-conditioning/btr70-4.png" width="389" height="389" loading="lazy" alt="Generated BTR70 sample 4"></a>
+                  <a href="figures/class-conditioning/btr70-5.png"><img src="figures/class-conditioning/btr70-5.png" width="389" height="389" loading="lazy" alt="Generated BTR70 sample 5"></a>
+                  <a href="figures/class-conditioning/btr70-6.png"><img src="figures/class-conditioning/btr70-6.png" width="389" height="389" loading="lazy" alt="Generated BTR70 sample 6"></a>
+                </div></td>
+              </tr>
+              <tr>
+                <th scope="row">M35</th>
+                <td><a href="figures/class-conditioning/m35-measured.png"><img src="figures/class-conditioning/m35-measured.png" width="128" height="128" loading="lazy" alt="Measured M35 reference"></a></td>
+                <td><div class="generated-samples">
+                  <a href="figures/class-conditioning/m35-1.png"><img src="figures/class-conditioning/m35-1.png" width="389" height="389" loading="lazy" alt="Generated M35 sample 1"></a>
+                  <a href="figures/class-conditioning/m35-2.png"><img src="figures/class-conditioning/m35-2.png" width="389" height="389" loading="lazy" alt="Generated M35 sample 2"></a>
+                  <a href="figures/class-conditioning/m35-3.png"><img src="figures/class-conditioning/m35-3.png" width="389" height="389" loading="lazy" alt="Generated M35 sample 3"></a>
+                  <a href="figures/class-conditioning/m35-4.png"><img src="figures/class-conditioning/m35-4.png" width="389" height="389" loading="lazy" alt="Generated M35 sample 4"></a>
+                  <a href="figures/class-conditioning/m35-5.png"><img src="figures/class-conditioning/m35-5.png" width="389" height="389" loading="lazy" alt="Generated M35 sample 5"></a>
+                  <a href="figures/class-conditioning/m35-6.png"><img src="figures/class-conditioning/m35-6.png" width="389" height="389" loading="lazy" alt="Generated M35 sample 6"></a>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Measured and synthetic SAR images grouped by target class.</figcaption>
+      </figure>
+    </section>
+    <section class="section subsection" id="azimuth-generation" aria-labelledby="azimuth-generation-title">
+      <h3 id="azimuth-generation-title">Class- and Azimuth-Conditioned Image Generation</h3>
+      <div class="copy">
+        <p>Joint conditioning on target class and azimuth angle provides additional control over the observation geometry, enabling the synthesis of SAR target signatures from specified viewing directions.</p>
+      </div>
+      <figure class="research-figure">
+        <div class="figure-scroll" role="region" aria-label="Class- and azimuth-conditioned images" tabindex="0">
+          <div class="angle-images">
+            <div class="angle-panel">
+              <div class="angle-labels"><span>30°</span><span>45°</span><span>60°</span><span>90°</span><span>120°</span><span>135°</span><span>150°</span><span>180°</span></div>
+              <div class="class-labels"><span>BMP2</span><span>ZSU</span></div>
+              <a class="angle-image" href="figures/generated-azimuths-early.png"><img src="figures/generated-azimuths-early.png" width="1042" height="262" loading="lazy" alt="Generated BMP2 samples on the top row and ZSU samples on the bottom row from 30 to 180 degrees"></a>
+            </div>
+            <div class="angle-panel">
+              <div class="angle-labels"><span>210°</span><span>225°</span><span>240°</span><span>270°</span><span>300°</span><span>315°</span><span>330°</span><span>360°</span></div>
+              <div class="class-labels"><span>BMP2</span><span>ZSU</span></div>
+              <a class="angle-image" href="figures/generated-azimuths-late.png"><img src="figures/generated-azimuths-late.png" width="1042" height="262" loading="lazy" alt="Generated BMP2 samples on the top row and ZSU samples on the bottom row from 210 to 360 degrees"></a>
+            </div>
+          </div>
+        </div>
+        <figcaption>Synthetic SAR images generated for different target classes and azimuth angles.</figcaption>
+      </figure>
+    </section>
+    </section>
+    <section class="section" id="memorization" aria-labelledby="memorization-title">
+      <h2 id="memorization-title">Synthetic Data Analysis</h2>
+      <div class="copy">
+        <p>Two complementary analyses are conducted to investigate the correspondence between measured and synthetic SAR imagery and assess potential model memorization.</p>
+      </div>
+      <section class="section subsection" id="tsne" aria-labelledby="tsne-title">
+        <h3 id="tsne-title">Distribution Analysis with t-SNE</h3>
+        <div class="copy">
+          <p>Measured and synthetic SAR images are flattened into high-dimensional pixel vectors and jointly projected into a two-dimensional space using t-SNE. The substantial overlap across multiple clusters suggests that the diffusion model captures variations present in the measured dataset.</p>
+        </div>
+          <figure class="research-figure research-figure--tsne">
+            <a href="figures/tsne-real-vs-synthetic.png"><img src="figures/tsne-real-vs-synthetic.png" width="640" height="480" loading="lazy" alt="Two-dimensional t-SNE scatter plot showing clusters of real and synthetic MSTAR images with overlapping points."></a>
+            <figcaption>Joint t-SNE embedding of measured and diffusion-generated SAR images.</figcaption>
+          </figure>
+      </section>
+      <section class="section subsection" id="model-memorization" aria-labelledby="model-memorization-title">
+        <h3 id="model-memorization-title">Assessing Model Memorization</h3>
+        <div class="copy">
+          <p>Potential memorization is investigated through nearest-neighbor analysis in the feature space of a ConvNeXt classifier using Euclidean distance. Synthetic-to-measured distances are compared with measured-to-measured distances to establish a reference for the similarity naturally observed between distinct measured SAR images.</p>
+        </div>
+        <figure class="research-figure">
+          <a href="figures/generated-neighbors.png"><img src="figures/generated-neighbors.png" width="1391" height="221" loading="lazy" alt="Generated SAR query followed by its four closest measured training images and its most distant match"></a>
+          <figcaption>Synthetic-to-measured similarity: a generated SAR image alongside its four nearest neighbors and the most dissimilar sample from the measured training dataset.</figcaption>
+        </figure>
+        <figure class="research-figure">
+          <a href="figures/measured-neighbors.png"><img src="figures/measured-neighbors.png" width="1389" height="222" loading="lazy" alt="Measured SAR query compared against the training database, including an exact self-match at distance zero"></a>
+          <figcaption>Measured-to-measured similarity: the same analysis using a measured SAR image as the query. The zero-distance self-match serves as a reference for identical samples.</figcaption>
+        </figure>
+        <p class="copy figure-interpretation">The comparable feature-space distances observed in both examples suggest that the diffusion model can generate novel samples while preserving class-specific target characteristics.</p>
+      </section>
+    </section>
+    <section class="section" id="augmentation" aria-labelledby="augmentation-title">
+      <h2 id="augmentation-title">Impact of Synthetic Data on Target Classification</h2>
+      <div class="copy">
+        <p>Approximately 10,000 synthetic SAR images are generated to evaluate the performance of the diffusion model and subsequently investigate their effectiveness as training data for target classification.</p>
+        <p>A ConvNeXt-based classifier is trained under three configurations: measured data only, synthetic data only, and a combination of measured and synthetic data.</p>
+      </div>
+        <dl class="result-highlights" aria-label="Highlights for measured and synthetic training data">
+          <div>
+            <dt>Classification accuracy</dt>
+            <dd><strong>98.50%</strong>+0.40 percentage points over baseline</dd>
+          </div>
+          <div>
+            <dt>Relative classification error reduction</dt>
+            <dd><strong>21.1%</strong>From 1.90% to 1.50%</dd>
+          </div>
+        </dl>
+        <div class="figure-scroll accuracy-table-scroll" role="region" aria-label="Classification results table" tabindex="0">
+          <table class="accuracy-table">
+            <caption>Classification performance on measured MSTAR images</caption>
+            <thead>
+              <tr><th scope="col">Training data</th><th scope="col">Accuracy ↑</th><th scope="col">Error rate ↓</th><th scope="col">Relative error reduction ↑</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Measured</th><td>98.10%</td><td>1.90%</td><td>—</td></tr>
+              <tr><th scope="row">Synthetic</th><td>98.30%</td><td>1.70%</td><td>10.5%</td></tr>
+              <tr><th scope="row">Measured + synthetic</th><td>98.50%</td><td>1.50%</td><td>21.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="copy results-copy">
+        <p>Training exclusively on synthetic imagery achieves classification performance comparable to the measured-data baseline. Combining measured and synthetic data yields the highest reported accuracy of 98.50%, corresponding to a relative classification error reduction of approximately 21%.</p>
+        <p>Training configurations incorporating synthetic data exhibit faster initial improvement and more stable classification performance during later training epochs.</p>
+      </div>
+        <figure class="research-figure research-figure--chart">
+          <a href="figures/classifier-accuracy.png"><img src="figures/classifier-accuracy.png" width="960" height="720" loading="lazy" alt="Accuracy by epoch for classifiers trained on measured images, synthetic images, or both"></a>
+          <figcaption>Evolution of classification accuracy over 100 training epochs for the three training configurations.</figcaption>
+        </figure>
+    </section>
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <div class="copy">
+        <p><strong><a href="https://ieeexplore.ieee.org/document/10549257/">SAR Image Synthesis with Diffusion Models</a></strong><br>
+        Denisa Qosja, Simon Wagner, and Daniel O’Hagan<br>
+        <em>2024 IEEE Radar Conference (RadarConf24)</em></p>
+        <p><a href="https://doi.org/10.1109/RadarConf2458775.2024.10549257">DOI</a> ·
+        <a href="https://arxiv.org/abs/2405.07776">arXiv preprint</a> ·
+        <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yeD9RRkAAAAJ&amp;citation_for_view=yeD9RRkAAAAJ:2osOgNQ5qMEC">Google Scholar</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -40,12 +40,13 @@ def pub_row(x, compact=False):
     detail = '' if compact else f'''<details class="abstract"><summary>Abstract <span aria-hidden="true">+</span></summary><p>{e(x['abstract'])}</p><p class="small">Summary of the published abstract and paper. {link(x['url'], 'Read the original publication')}.</p></details>
     <details class="citation"><summary>BibTeX</summary><pre id="bib-{x['id']}">{e(x['bibtex'])}</pre><button type="button" class="text-button copy-citation" data-copy="bib-{x['id']}">Copy citation</button></details>'''
     pdf = link(x['pdf'], 'PDF', 'resource-link') if x.get('pdf') else ''
+    project = link(x['project_url'], 'Project', 'resource-link') if x.get('project_url') else ''
     return f'''<article class="publication" id="{x['id']}" data-search="{e((x['title']+' '+x['topic']+' '+str(x['year'])).lower())}">
       <a class="pub-image" href="publications.html#{x['id']}" aria-label="Details for {e(x['title'])}"><img src="assets/{x['image']}" alt="{e(x['alt'])}" width="640" height="400" loading="lazy"></a>
       <div class="pub-content"><p class="overline">{x['year']} <span>·</span> {e(x['topic'])}</p><h3>{link(x['url'], x['title'])}</h3>
       <p class="authors">{author_list(x['authors'])}</p><p class="venue">{e(x['venue'])}</p>
       {f'<p class="small">{e(x["note"])}</p>' if x.get('note') else ''}
-      <p class="pub-summary">{e(x['summary'])}</p><div class="resource-links">{link(x['url'], 'Paper', 'resource-link')}{pdf}{link('https://doi.org/'+x['doi'], 'DOI', 'resource-link')}{link('assets/citations/'+x['id']+'.bib', 'Citation', 'resource-link')}</div>{detail}</div></article>'''
+      <p class="pub-summary">{e(x['summary'])}</p><div class="resource-links">{link(x['url'], 'Paper', 'resource-link')}{pdf}{link('https://doi.org/'+x['doi'], 'DOI', 'resource-link')}{link('assets/citations/'+x['id']+'.bib', 'Citation', 'resource-link')}{project}</div>{detail}</div></article>'''
 def timeline(items, education=False):
     return '<div class="timeline">' + ''.join(f'''<article class="timeline-entry"><p class="dates">{e(x['dates'])}</p><div><h3>{e(x['degree'] if education else x['role'])}</h3><p class="institution">{e(x['institution'])}</p><p class="small">{e(x['location'])}</p>{f'<p>{e(x["description"])}</p>' if x['description'] else ''}</div></article>''' for x in items) + '</div>'
 def render(file, title, content):
@@ -91,9 +92,10 @@ cv = heading('Background & experience','Curriculum vitae','My path through signa
 render('cv.html','Curriculum vitae',cv)
 shutil.copytree(ROOT/'assets',OUT/'assets',dirs_exist_ok=True)
 shutil.copytree(ROOT/'web',OUT/'assets',dirs_exist_ok=True)
+shutil.copytree(ROOT/'projects',OUT/'projects',dirs_exist_ok=True)
 (OUT/'.nojekyll').touch()
 (OUT/'assets'/'citations').mkdir(exist_ok=True)
 for x in pubs:
     (OUT/'assets'/'citations'/(x['id']+'.bib')).write_text(x['bibtex']+'\n')
 (OUT/'assets'/'publications.bib').write_text('\n\n'.join(x['bibtex'] for x in pubs)+'\n')
-print('Built 4 pages in '+str(OUT))
+print('Built 4 portfolio pages and standalone project pages in '+str(OUT))

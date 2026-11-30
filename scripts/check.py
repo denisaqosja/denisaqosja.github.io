@@ -23,8 +23,8 @@ class Page(HTMLParser):
         if tag=='img':assert 'alt' in a and (a['alt'] or a.get('aria-hidden')=='true'),f'Missing image description: {self.path.name}'
         for attr in ['href','src']:
             if a.get(attr):self.links.append(a[attr])
-pages={p.resolve():Page(p) for p in OUT.glob('*.html')}
-assert len(pages)==4,'Expected four complete pages'
+pages={p.resolve():Page(p) for p in OUT.rglob('*.html')}
+assert len(list(OUT.glob('*.html')))==4,'Expected four complete portfolio pages'
 checked=0
 for path,page in pages.items():
     assert page.h1==1 and page.main==1,f'Page landmark structure: {path.name}'
@@ -33,6 +33,7 @@ for path,page in pages.items():
         if url.scheme or url.netloc:continue
         assert not url.path.startswith('/'),'Links must support GitHub project subpaths'
         target=(path.parent/unquote(url.path)).resolve() if url.path else path
+        if target.is_dir():target=(target/'index.html').resolve()
         assert target.is_relative_to(OUT.resolve()),'Link leaves deploy directory'
         assert target.is_file(),f'Broken local resource: {path.name}: {href}'
         if url.fragment and target in pages:
@@ -44,4 +45,4 @@ assert len({p['id'] for p in pubs})==len(pubs)
 for p in pubs:
     assert (OUT/'assets/citations'/f'{p["id"]}.bib').read_text().strip()==p['bibtex']
 assert (OUT/'assets/Denisa-Qosja-CV.pdf').read_bytes().startswith(b'%PDF-')
-print(f'PASS: 4 pages; {checked} local links, anchors, and assets; SVGs, citations, and CV.')
+print(f'PASS: {len(pages)} pages; {checked} local links, anchors, and assets; SVGs, citations, and CV.')

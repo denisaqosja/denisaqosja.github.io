@@ -21,6 +21,7 @@
   },
   {
     "id": "sar-diffusion",
+    "project_url": "projects/sar-synthesis/",
     "title": "SAR Image Synthesis with Diffusion Models",
     "authors": [
       "Denisa Qosja",
