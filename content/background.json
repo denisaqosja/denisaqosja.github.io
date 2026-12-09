@@ -104,29 +104,21 @@
     "Radar Systems & Algorithms": [
       "Radar operating principles",
       "Electromagnetic wave propagation",
-      "Radar equation",
       "Radar waveforms",
-      "Pulse compression",
       "Range–Doppler processing",
-      "Range and Doppler resolution and ambiguities",
       "CFAR detection",
       "Micro-Doppler analysis",
-      "Radar performance evaluation",
-      "ROC analysis"
+      "Radar performance evaluation"
     ],
     "Machine Learning & Computer Vision": [
       "CNNs",
       "Transformers",
-      "Temporal convolutional networks",
-      "Autoencoders",
       "Complex-valued neural networks",
       "Generative models (GANs, diffusion models)",
-      "Classification",
-      "Detection",
+      "Classification & Detection",
       "Semantic segmentation",
       "Multimodal learning",
-      "Transfer learning",
-      "Explainable AI"
+      "Transfer learning"
     ],
     "Machine Learning Engineering": [
       "Reproducible training pipelines",
