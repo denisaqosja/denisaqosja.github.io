@@ -94,7 +94,11 @@ areas = ''
 for area in fhr['areas']:
     references = '<p class="research-links">' + '<span aria-hidden="true"> · </span>'.join(link(ref['url'], ref['label']) for ref in area['links']) + '</p>' if area['links'] else ''
     areas += f'<div class="research-area"><h4>{e(area["title"])}</h4><p>{e(area["description"])}</p>{references}</div>'
-earlier = ''.join(f'<article class="earlier-role"><h3>{e(role["role"])}</h3><p class="role-institution">{e(role["institution"])}</p><p class="role-meta">{e(role["location"])}<span aria-hidden="true"> | </span>{e(role["dates"])}</p><p>{e(role["description"])}</p></article>' for role in background['earlier'])
+def earlier_role(role):
+    department = '<p class="role-department">' + e(role['department']) + '</p>' if role.get('department') else ''
+    return f'<article class="earlier-role"><h3>{e(role["role"])}</h3><p class="role-institution">{e(role["institution"])}</p>{department}<p class="role-meta">{e(role["location"])}<span aria-hidden="true"> | </span>{e(role["dates"])}</p><p>{e(role["description"])}</p></article>'
+earlier = ''.join(earlier_role(role) for role in background['earlier'])
+
 education = ''
 for degree in background['education']:
     focus = '<p class="degree-focus"><strong>Focus areas:</strong> ' + e(degree['focus']) + '</p>' if degree.get('focus') else ''

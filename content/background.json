@@ -66,6 +66,14 @@
       "location": "Erlangen, Germany",
       "dates": "July 2020 – October 2020",
       "description": "Generated synthetic RGB images and depth maps using CARLA and implemented data loading and processing pipelines in PyTorch."
+    },
+    {
+      "role": "Student Assistant",
+      "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
+      "department": "Chair of Multimedia Communications and Signal Processing",
+      "location": "Erlangen, Germany",
+      "dates": "November 2019 – May 2020",
+      "description": "Implemented image and video processing algorithms in Python and investigated deep learning–based intra-frame prediction for High Efficiency Video Coding (HEVC)."
     }
   ],
   "education": [
