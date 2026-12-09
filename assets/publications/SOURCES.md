@@ -6,7 +6,7 @@ Each publication uses one self-contained 640 × 400 SVG. SVG text remains vector
 
 - **File:** `doppler-results.svg`
 - **Source:** Qosja, Barth and Wagner, *Enhancing Fourier-based Doppler Resolution with Diffusion Models* (2025), [arXiv:2505.17567v1](https://arxiv.org/pdf/2505.17567v1), Figure 3, page 5.
-- **Use:** The zero-padded FFT and SR3 panels are extracted from the original embedded Figure 3 bitmap. Other panels, numerical tick labels and the colour bar are omitted for a qualitative thumbnail. The two maps are placed in matching frames, with larger vector labels. The caption links to the complete figure and its scales. These are original simulated radar results from the paper, not measured data or new model outputs.
+- **Use:** The low-resolution input, zero-padded FFT and SR3 panels are extracted from the original embedded Figure 3 bitmap and displayed from left to right. The high-resolution reference panel, numerical tick labels and the colour bar are omitted for a qualitative thumbnail. The three maps are placed in matching frames, with larger vector labels. The caption links to the complete figure and its scales. These are original simulated radar results from the paper, not measured data or new model outputs.
 
 ## SAR synthesis
 

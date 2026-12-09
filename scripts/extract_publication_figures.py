@@ -33,16 +33,16 @@ def write_svg(name, title, description, body):
 
 def extract_doppler(path):
     with pymupdf.open(path) as doc:
-        # Original embedded bitmap of Figure 3; take only the two SR panels.
+        # Original embedded bitmap of Figure 3: LR input, FFT and SR3 panels.
         bitmap = source_image(doc, 98)
         assert bitmap.size == (1988, 451), 'Expected arXiv:2505.17567v1'
-        panels = [bitmap.crop((1065, 39, 1478, 382)), bitmap.crop((1583, 39, 1912, 382))]
-    body = '<g font-family="Arial, sans-serif" font-size="34" fill="#20262e" text-anchor="middle"><text x="188" y="47">FFT</text><text x="473" y="47">Diffusion</text></g>'
-    for panel, x in zip(panels, [61, 346]):
-        body += f'<image href="{image_data(panel)}" x="{x}" y="75" width="253" height="257" preserveAspectRatio="none"/>'
+        panels = [bitmap.crop((565, 39, 969, 382)), bitmap.crop((1065, 39, 1478, 382)), bitmap.crop((1583, 39, 1912, 382))]
+    body = '<g font-family="Arial, sans-serif" font-size="34" fill="#20262e" text-anchor="middle"><text x="144" y="63">Low-res</text><text x="335" y="63">FFT</text><text x="526" y="63">Diffusion</text></g>'
+    for panel, x in zip(panels, [57, 248, 439]):
+        body += f'<image href="{image_data(panel)}" x="{x}" y="92" width="174" height="240" preserveAspectRatio="none"/>'
     body += '<g font-family="Arial, sans-serif" font-size="29" fill="#65707c" text-anchor="middle"><text transform="translate(30 203) rotate(-90)">Range</text><text x="330" y="382">Doppler velocity</text></g>'
-    write_svg('doppler-results.svg', 'Range–Doppler enhancement: FFT and diffusion',
-              'Selected original range–Doppler maps from Figure 3 of Qosja, Barth and Wagner (2025), arXiv:2505.17567v1. Zero-padded FFT is shown on the left and SR3 diffusion on the right. Image panels are cropped from the PDF; labels have been enlarged. Range increases upwards and Doppler velocity increases to the right. Colour bars and numerical ticks are omitted in this qualitative thumbnail; consult the original figure for scales.', body)
+    write_svg('doppler-results.svg', 'Range–Doppler enhancement: low resolution, FFT and diffusion',
+              'Selected original range–Doppler maps from Figure 3 of Qosja, Barth and Wagner (2025), arXiv:2505.17567v1. From left to right: the low-resolution input, zero-padded FFT and SR3 diffusion. Image panels are cropped from the PDF; labels have been enlarged. Range increases upwards and Doppler velocity increases to the right. Colour bars and numerical ticks are omitted in this qualitative thumbnail; consult the original figure for scales.', body)
 
 
 def extract_sar(path):
