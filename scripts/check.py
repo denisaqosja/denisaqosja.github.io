@@ -65,7 +65,7 @@ assert any(tag=='a' and a.get('href')=='assets/publications.bib' and 'download' 
 assert (OUT/'assets/publications.bib').read_text().strip()=='\n\n'.join(p['bibtex'] for p in pubs)
 assert not ({'paper-search','publication-count','publication-empty','result-count','no-results'} & full.ids),'Filtering controls must be absent'
 assert not any(tag=='input' and a.get('type')=='search' for tag,a in full.elements)
-assert '<h1>Publications</h1><p class="lede">Research on learning from radar signals, generating SAR imagery, and recognising targets.</p>' in (OUT/'publications.html').read_text()
+assert '<h1>Publications</h1><p class="lede">Research on learning from radar signals, generating SAR images, and recognising targets.</p>' in (OUT/'publications.html').read_text()
 assert not any(tag=='meta' and a.get('http-equiv')=='refresh' for tag,a in full.elements),'Publications must be a full page, not a redirect'
 for name in ['index.html','cv.html','projects.html','publications.html']:
     page=pages[(OUT/name).resolve()]

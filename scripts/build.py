@@ -87,7 +87,7 @@ home = f'''<section id="about" class="profile" aria-labelledby="name"><div class
 <section class="section background-section"><div><h2>Background</h2><p>I joined Fraunhofer FHR in 2022 after completing my master’s at FAU Erlangen-Nürnberg. My earlier work at Fraunhofer IIS explored synthetic visual data, depth estimation, and image coding.</p>{link('cv.html','Education & experience','section-link',new_tab=True)}</div><div id="contact" class="contact-note"><h2>Get in touch</h2><p>For research discussions and collaboration:</p>{link('mailto:'+p['email'],p['email'],new_tab=True)}<p class="small">{link(p['linkedin'],'LinkedIn',new_tab=True)} · {link(p['orcid'],'ORCID',new_tab=True)}</p></div></section>'''
 render('index.html',p['headline'],home)
 
-publication_content = '<header class="page-heading"><h1>Publications</h1><p class="lede">Research on learning from radar signals, generating SAR imagery, and recognising targets.</p></header>'
+publication_content = '<header class="page-heading"><h1>Publications</h1><p class="lede">Research on learning from radar signals, generating SAR images, and recognising targets.</p></header>'
 publication_content += f'''<div class="publication-tools">{link(p['scholar'],'Google Scholar profile','section-link',new_tab=True)}<a href="assets/publications.bib" class="section-link" download>Download bibliography</a></div>
 <div id="publication-list">{''.join(pub_row(x) for x in pubs)}</div>'''
 render('publications.html', 'Publications', publication_content)
