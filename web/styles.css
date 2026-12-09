@@ -34,7 +34,7 @@
 .expertise-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .expertise-entry{min-width:0;padding:20px;border:1px solid var(--rule);border-radius:12px;background:#fff;transition:border-color .15s}
 .expertise-entry:hover{border-color:#b3c5e8}
-.expertise-entry dt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.75rem;font-weight:500;line-height:1.6;letter-spacing:.055em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.expertise-entry dt{font-family:var(--sans);font-size:.875rem;font-weight:600;line-height:1.5;color:var(--blue);margin-bottom:12px}
 .expertise-entry dd{margin:0}
 .expertise-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
 .expertise-tags li{max-width:100%;padding:4px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--soft);color:#475569;font-size:.75rem;line-height:1.5;overflow-wrap:break-word}

@@ -137,10 +137,12 @@
       "Model evaluation",
       "Performance benchmarking"
     ],
-    "Programming, Frameworks & Development Tools": [
+    "Programming Languages": [
       "Python",
       "MATLAB",
-      "C++ (basic knowledge)",
+      "C++ (basic knowledge)"
+    ],
+    "Frameworks & Development Tools": [
       "PyTorch",
       "NumPy",
       "SciPy",
