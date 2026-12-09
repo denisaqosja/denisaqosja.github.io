@@ -52,9 +52,8 @@ def timeline(items, education=False):
 def render(file, title, content):
     navigation = [
         ('index.html#about', 'About', 'index.html'),
-        ('cv.html#experience', 'Experience', 'cv.html'),
+        ('cv.html', 'Professional Background', 'cv.html'),
         ('projects.html', 'Projects', 'projects.html'),
-        ('cv.html#skills', 'Skills', None),
         ('publications.html', 'Publications', 'publications.html'),
     ]
     nav = ''.join(f'<a href="{href}"'+(' aria-current="page"' if current == file else '')+f'>{label}</a>' for href,label,current in navigation)
@@ -89,8 +88,8 @@ for x in projects:
     project_content += f'''<article id="{x['id']}" class="project-detail"><div class="project-heading"><p class="eyebrow">{e(x['subtitle'])}</p><h2>{e(x['title'])}</h2>{tags(x['tags'])}</div><div class="project-body"><div><h3>Abstract</h3><p>{e(x['abstract'])}</p><h3 class="subheading">What’s inside</h3><ul class="feature-list">{''.join('<li>'+e(d)+'</li>' for d in x['details'])}</ul><div class="resource-links">{link(x['project_url'],'Project webpage','button') if x.get('project_url') else ''}{link(x['repo'],'View repository','resource-link' if x.get('project_url') else 'button')}{link(x['results'],'Reconstruction visualizations','resource-link') if x.get('results') else ''}</div></div><figure class="project-figure"><a href="{e(image_src)}" aria-label="Open full-size visualization: {e(x['title'])}"><img src="{e(image_src)}" alt="{e(x['alt'])}" width="{x.get('image_width',840)}" height="{x.get('image_height',520)}" loading="lazy"></a><figcaption>{e(x['caption'])}</figcaption></figure></div>{related}{interactive}</article>'''
 render('projects.html','Projects',project_content)
 
-cv = heading('Background & experience','Curriculum vitae','My path through signal processing, machine learning, and radar research.') + f'''<div class="cv-preview"><div><h2>CV at a glance</h2><p>Experience, education, selected publications, and technical skills.</p></div>{link('assets/Denisa-Qosja-CV.pdf','View CV (PDF)','button',new_tab=True)}</div><section id="experience" class="section"><h2>Experience</h2>{timeline(p['experience'])}</section><section id="education" class="section"><h2>Education</h2>{timeline(p['education'],True)}</section><section id="skills" class="section"><h2>Technical skills</h2><dl class="skills">{''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k,v in p['skills'].items())}</dl></section><section class="section"><h2>Publications</h2><p>Explore the complete publication list, paper links, and downloadable citations.</p>{link('publications.html','View publications','section-link')}</section>'''
-render('cv.html','Curriculum vitae',cv)
+cv = heading('Career & education','Professional Background','My path through signal processing, machine learning, and radar research.') + f'''<div class="cv-preview"><div><h2>CV at a glance</h2><p>Experience, education, selected publications, and technical skills.</p></div>{link('assets/Denisa-Qosja-CV.pdf','View CV (PDF)','button',new_tab=True)}</div><section id="experience" class="section"><h2>Work experience</h2>{timeline(p['experience'])}</section><section id="education" class="section"><h2>Education</h2>{timeline(p['education'],True)}</section><section class="section"><h2>Publications</h2><p>Explore the complete publication list, paper links, and downloadable citations.</p>{link('publications.html','View publications','section-link')}</section><section id="skills" class="section"><h2>Technical skills</h2><dl class="skills">{''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k,v in p['skills'].items())}</dl></section>'''
+render('cv.html','Professional Background',cv)
 shutil.copytree(ROOT/'assets',OUT/'assets',dirs_exist_ok=True)
 shutil.copytree(ROOT/'web',OUT/'assets',dirs_exist_ok=True)
 shutil.copytree(ROOT/'projects',OUT/'projects',dirs_exist_ok=True)
