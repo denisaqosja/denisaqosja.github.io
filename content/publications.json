@@ -95,8 +95,8 @@
       "image": "publications/detection-scenario-roc.svg",
       "width": 3600,
       "height": 1450,
-      "alt": "Composite scientific figure: a schematic ground-based scanning radar and two vertically aligned hovering drones over grassland on the left; the original Figure 19(b) logarithmic ROC curves for measured two-drone data on the right, with all four curves, legend, axes and numerical ticks preserved. No observation direction or measurement distance is shown.",
-      "figure_caption": "Left: schematic radar measurement scenario. Right: experimental ROC curves for two hovering drones.",
+      "alt": "Composite scientific figure: the supplied radar measurement scenario illustration, showing a tripod radar, two vertically aligned hovering drones over grassland and a blue radar beam on the left; the original Figure 19(b) logarithmic ROC plot on the right, with all curves, legend, axes and numerical ticks preserved.",
+      "figure_caption": "Left: radar measurement scenario illustration. Right: experimental ROC curves for two hovering drones.",
       "figure_source_url": "https://doi.org/10.1109/TAES.2023.3253469",
       "figure_source_label": "Wagner et al., Figure 19(b).",
       "figure_license_url": "https://creativecommons.org/licenses/by/4.0/"

@@ -1,4 +1,4 @@
-"""Combine a scientific scenario SVG with original experimental Figure 19(b).
+"""Combine the supplied measurement illustration with original Figure 19(b).
 
 Usage: python3 scripts/build_detection_composite.py /path/to/original-paper.pdf
 Optional asset-maintenance step; requires PyMuPDF and Pillow.
@@ -46,37 +46,31 @@ def build(pdf_path):
     })
     ET.SubElement(composite, f'{{{SVG_NS}}}title', {'id': 'title'}).text = 'Hovering-drone measurement scenario and experimental ROC curves'
     ET.SubElement(composite, f'{{{SVG_NS}}}desc', {'id': 'desc'}).text = (
-        'Left: schematic recreation of the scanning surveillance radar and two drones hovering '
-        'one above the other on grassland, based on Section II-B and Figures 1, 5 and 6. '
-        'No observation direction or numerical distance, radar parameter or condition is shown. '
+        'Left: user-supplied radar measurement scenario illustration, showing a tripod-mounted '
+        'radar, two drones hovering one above the other over grassland and a blue radar beam. '
+        'The supplied PNG is embedded unchanged with its original aspect ratio and is not '
+        'presented as an original photograph from the paper. '
         'Right: original Figure 19(b), the logarithmic ROC plot for measured two-drone data, '
         'from Wagner, Johannes, Qosja and Brüggenwirth, DOI 10.1109/TAES.2023.3253469. '
         'All four original curves, legend entries, axes, ticks and numerical values are retained. '
         'The source plot is an embedded native-resolution raster, cropped without resampling '
         'and stored as lossless PNG within this SVG. No scientific values are approximated or added. '
-        'Original plot copyright 2023 the authors, CC BY 4.0. The left panel is a schematic, not to scale.'
+        'Original plot copyright 2023 the authors, CC BY 4.0. The scenario illustration is supplied by the website owner.'
     )
+    scenario_png = (OUT / 'radar_measurement_scenario.png').read_bytes()
     ET.SubElement(composite, f'{{{SVG_NS}}}metadata').text = (
         'Source PDF SHA-256: ' + hashlib.sha256(Path(pdf_path).read_bytes()).hexdigest()
         + '; published page 63, PDF page 13; image xref 382; native image 1785x3027; '
         'native crop [0,1530,1785,2940]; no resampling; ROC PNG SHA-256: '
-        + hashlib.sha256(png).hexdigest()
+        + hashlib.sha256(png).hexdigest() + '; supplied scenario PNG SHA-256: '
+        + hashlib.sha256(scenario_png).hexdigest()
     )
     ET.SubElement(composite, f'{{{SVG_NS}}}rect', {'width': '3600', 'height': '1450', 'fill': 'white'})
-    scenario = ET.parse(OUT / 'detection-scenario.svg').getroot()
-    scenario.set('x', '10')
-    scenario.set('y', '37.5')
-    scenario.set('width', '1760')
-    scenario.set('height', '1375')
-    # Prefix internal identifiers so both panels retain independent accessible names.
-    for element in scenario.iter():
-        if 'id' in element.attrib:
-            element.set('id', 'scenario-' + element.get('id'))
-        if 'href' in element.attrib:
-            element.set('href', element.get('href').replace('#quadrotor', '#scenario-quadrotor'))
-        if 'aria-labelledby' in element.attrib:
-            element.set('aria-labelledby', ' '.join('scenario-' + value for value in element.get('aria-labelledby').split()))
-    composite.append(scenario)
+    ET.SubElement(composite, f'{{{SVG_NS}}}image', {
+        'x': '10', 'y': '37.5', 'width': '1760', 'height': '1375',
+        'preserveAspectRatio': 'xMidYMid meet',
+        'href': 'data:image/png;base64,' + base64.b64encode(scenario_png).decode(),
+    })
     ET.SubElement(composite, f'{{{SVG_NS}}}image', {
         'x': '1815', 'y': '20', 'width': '1785', 'height': '1410',
         'preserveAspectRatio': 'xMidYMid meet',
