@@ -58,13 +58,13 @@
     "figure_source_url": "https://arxiv.org/pdf/2405.07776#page=5",
     "figure_source_label": "Paper figure",
     "publication_figure": {
-      "image": "publications/originals/sar-figure2.png",
-      "width": 1671,
-      "height": 401,
-      "alt": "Original Figure 2 showing the forward diffusion of a SAR image into noise and reverse denoising from noise into SAR imagery, retaining the transition equations and timestep labels.",
-      "figure_caption": "Forward diffusion and reverse denoising illustrated with SAR imagery.",
-      "figure_source_url": "https://arxiv.org/pdf/2405.07776#page=2",
-      "figure_source_label": "Qosja et al., Figure 2.",
+      "image": "publications/sar-research/sar-research-composite.svg",
+      "width": 920,
+      "height": 550,
+      "alt": "Original forward diffusion and reverse denoising figure; BMP2 SAR samples generated at azimuths of 30°, 60°, 90° and 180°; and the project’s original measured-versus-generated t-SNE plot.",
+      "figure_caption": "Diffusion process, azimuth-conditioned BMP2 generation and measured/generated t-SNE.",
+      "figure_source_url": "projects/sar-synthesis/",
+      "figure_source_label": "Project figures",
       "figure_license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   },

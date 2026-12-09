@@ -1,0 +1,81 @@
+{
+  "diffusion": {
+    "source": "Qosja_SAR Image Synthesis with Diffusion Models.pdf",
+    "page": 2,
+    "xref": 34,
+    "size": [
+      1671,
+      401
+    ]
+  },
+  "samples": [
+    {
+      "class": "BMP2",
+      "angle_degrees": 30,
+      "source": "figures/generated-azimuths-early.png",
+      "crop": [
+        2,
+        2,
+        130,
+        130
+      ]
+    },
+    {
+      "class": "BMP2",
+      "angle_degrees": 60,
+      "source": "figures/generated-azimuths-early.png",
+      "crop": [
+        262,
+        2,
+        390,
+        130
+      ]
+    },
+    {
+      "class": "BMP2",
+      "angle_degrees": 90,
+      "source": "figures/generated-azimuths-early.png",
+      "crop": [
+        392,
+        2,
+        520,
+        130
+      ]
+    },
+    {
+      "class": "BMP2",
+      "angle_degrees": 180,
+      "source": "figures/generated-azimuths-early.png",
+      "crop": [
+        912,
+        2,
+        1040,
+        130
+      ]
+    }
+  ],
+  "tsne": {
+    "source": "figures/tsne-real-vs-synthetic.png",
+    "crop": [
+      13,
+      29,
+      623,
+      478
+    ],
+    "size": [
+      610,
+      449
+    ]
+  },
+  "layout": {
+    "size": [
+      920,
+      550
+    ],
+    "bottom_panel_widths": [
+      552,
+      316
+    ],
+    "bottom_gap": 24
+  }
+}
