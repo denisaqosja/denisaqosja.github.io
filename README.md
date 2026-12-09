@@ -2,7 +2,7 @@
 
 A responsive academic website for GitHub Pages: profile, publications, three detailed code projects, and a public CV that opens in a new tab. The current design combines a compact academic profile inspired by Angel Villar-Corrales’s homepage with top navigation inspired by Ilyes Jaouedi’s portfolio.
 
-The site works without a framework, runtime dependencies, accounts, or third-party assets. All essential content and navigation work without JavaScript. JavaScript adds a mobile navigation menu, publication filtering, citation copying, and an illustrative Doppler response slider.
+The site works without a framework, runtime dependencies, accounts, or third-party assets. All essential content and navigation work without JavaScript. JavaScript adds a mobile navigation menu, citation copying, and an illustrative Doppler response slider.
 
 ## Preview
 
@@ -33,8 +33,8 @@ Publishing setup follows [GitHub’s Pages documentation](https://docs.github.co
 | `content/publications.json` | Publication metadata, summaries, links, BibTeX |
 | `content/projects.json` | Project abstracts, repository links, descriptions, figures |
 | `web/styles.css` | Typography, colors, responsive layouts, print styles |
-| `web/main.js` | Publication search, citation copy, Doppler illustration |
-| `scripts/build.py` | Generates the four complete HTML pages and bibliography |
+| `web/main.js` | Mobile navigation, section scrolling, citation copy, Doppler illustration |
+| `scripts/build.py` | Generates About, Professional Background and Projects, the legacy publications redirect and bibliography |
 | `assets/` | Local photographs, diagrams, chart, and CV PDF for viewing in a new tab |
 | `projects/<slug>/` | Self-contained research project webpages and their own assets, copied unchanged during the build; see [projects/README.md](projects/README.md) |
 
@@ -47,5 +47,7 @@ The optional `scripts/generate_figures.py` regenerates original research diagram
 ## Content and verification
 
 See [SOURCES.md](SOURCES.md) for provenance and figure interpretation. Professional history was drafted from the local English CV dated March 2026 and cross-checked against the public ORCID record. Review the current affiliation, dates, and contact details when updating the site. The published PDF was subsequently replaced with the exact current file explicitly supplied by the user; it is separate from the website’s profile data.
+
+The complete Publications section lives at `index.html#publications`, with all four latest figures, collapsed abstracts and BibTeX, citation copying, Google Scholar and the bibliography download. The lightweight `publications.html` redirect preserves old links, including individual publication bookmarks.
 
 The integrity check verifies local resources, fragment links, page landmarks, image descriptions, SVG parsing, bibliography output, and PDF presence. Browser-based desktop/mobile visual verification was unavailable in the authoring session. Responsive rules are included; inspect the pages on desktop and mobile before the first public release.

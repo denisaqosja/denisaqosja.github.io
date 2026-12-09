@@ -1,10 +1,15 @@
 'use strict';
 const menuToggle = document.querySelector('.nav-toggle');
 const mainNavigation = document.querySelector('#main-navigation');
+const siteHeader = document.querySelector('.site-header');
+const updateNavigationOffset = () => {
+  if (siteHeader) document.documentElement.style.setProperty('--navigation-offset', `${Math.ceil(siteHeader.getBoundingClientRect().height) + 20}px`);
+};
 if (menuToggle && mainNavigation) {
   const setMenuOpen = open => {
     mainNavigation.dataset.open = String(open);
     menuToggle.setAttribute('aria-expanded', String(open));
+    updateNavigationOffset();
   };
   menuToggle.addEventListener('click', () => {
     setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
@@ -19,20 +24,24 @@ if (menuToggle && mainNavigation) {
     }
   });
   setMenuOpen(false);
-  document.querySelector('.site-header').classList.add('menu-ready');
+  siteHeader.classList.add('menu-ready');
 }
-const search = document.querySelector('#paper-search');
-if (search) {
-  search.addEventListener('input', () => {
-    const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    let count = 0;
-    document.querySelectorAll('.publication').forEach(paper => {
-      paper.hidden = !terms.every(term => paper.dataset.search.includes(term));
-      if (!paper.hidden) count++;
+updateNavigationOffset();
+if (siteHeader && 'ResizeObserver' in window) new ResizeObserver(updateNavigationOffset).observe(siteHeader);
+const publicationsSection = document.querySelector('#publications');
+if (publicationsSection && mainNavigation) {
+  const updateCurrentSection = () => {
+    let target;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { target = null; }
+    const inPublications = target && publicationsSection.contains(target);
+    mainNavigation.querySelectorAll('a[href^="index.html#"]').forEach(anchor => {
+      const current = anchor.getAttribute('href') === (inPublications ? 'index.html#publications' : 'index.html#about');
+      if (current) anchor.setAttribute('aria-current', 'location');
+      else anchor.removeAttribute('aria-current');
     });
-    document.querySelector('#result-count').textContent = `${count} publication${count === 1 ? '' : 's'}`;
-    document.querySelector('#no-results').hidden = count !== 0;
-  });
+  };
+  window.addEventListener('hashchange', updateCurrentSection);
+  updateCurrentSection();
 }
 document.querySelectorAll('.copy-citation').forEach(button => {
   button.addEventListener('click', async () => {

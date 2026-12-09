@@ -12,7 +12,7 @@
         "description": "Investigation of radar signal processing and learning-based approaches for detecting weak targets in challenging clutter environments. Research involved range–Doppler processing, background modelling and the development of autoencoder-based target detection methods.",
         "links": [
           {
-            "url": "publications.html#small-target-detection",
+            "url": "index.html#small-target-detection",
             "label": "Small-target detection publication"
           }
         ]
@@ -26,7 +26,7 @@
             "label": "Drone Behaviour Recognition project"
           },
           {
-            "url": "publications.html#sar-classification",
+            "url": "index.html#sar-classification",
             "label": "SAR target classification publication"
           }
         ]
@@ -40,7 +40,7 @@
             "label": "SAR Image Synthesis project"
           },
           {
-            "url": "publications.html#doppler-diffusion",
+            "url": "index.html#doppler-diffusion",
             "label": "Doppler Resolution Enhancement publication"
           }
         ]
