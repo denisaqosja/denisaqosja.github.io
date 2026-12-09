@@ -29,7 +29,6 @@
       "figure_caption": "High-resolution reference, low-resolution input, zero-padded FFT and SR3 reconstruction, from left to right.",
       "figure_source_url": "https://arxiv.org/pdf/2505.17567#page=5",
       "figure_source_label": "Qosja et al., Figure 3.",
-      "figure_credit": "Reproduced unchanged from the authors’ CC-licensed arXiv version.",
       "figure_license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   },
@@ -64,7 +63,6 @@
       "figure_caption": "Forward diffusion and reverse denoising illustrated with SAR imagery.",
       "figure_source_url": "https://arxiv.org/pdf/2405.07776#page=2",
       "figure_source_label": "Qosja et al., Figure 2.",
-      "figure_credit": "Reproduced unchanged from the authors’ CC-licensed arXiv version.",
       "figure_license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   },
@@ -99,7 +97,6 @@
       "figure_caption": "Left: schematic radar measurement scenario. Right: experimental ROC curves for two hovering drones.",
       "figure_source_url": "https://doi.org/10.1109/TAES.2023.3253469",
       "figure_source_label": "Wagner et al., Figure 19(b).",
-      "figure_credit": "© 2023 the authors. ROC plot extracted unchanged; scenario is a schematic, not to scale.",
       "figure_license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   },
@@ -131,8 +128,7 @@
       "alt": "Four representative MSTAR input samples alongside the original accuracy-versus-epochs comparison of VGG19, ResNet50, ResNext, EfficientNet, ConvNeXt_1k and ConvNeXt_22k, preserving all axes, legend entries and curves.",
       "figure_caption": "MSTAR inputs and an experimental comparison of CNN backbones. Original presentation graphics.",
       "figure_source_url": "projects/sar-synthesis/MFR-Seminar_DQ.pptx",
-      "figure_source_label": "Author presentation, slide 28.",
-      "figure_credit": "Denisa Qosja, 2025. © Fraunhofer FHR. Inputs and plot combined; experimental values unchanged."
+      "figure_source_label": "Author presentation, slide 28."
     }
   }
 ]
