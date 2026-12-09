@@ -52,7 +52,7 @@ def timeline(items, education=False):
 def render(file, title, content):
     navigation = [
         ('index.html#about', 'About', 'index.html'),
-        ('cv.html', 'Professional Background', 'cv.html'),
+        ('cv.html', 'Experience', 'cv.html'),
         ('projects.html', 'Projects', 'projects.html'),
         ('publications.html', 'Publications', 'publications.html'),
     ]
