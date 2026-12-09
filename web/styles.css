@@ -36,3 +36,18 @@
 .expertise-entry dt{font-size:1rem;font-weight:600;line-height:1.5;color:var(--ink)}
 .expertise-entry dd{font-size:1rem;line-height:1.7;margin:5px 0 0;color:#435563}
 @media(max-width:600px){.background-section-block{padding:25px 0}.background-section-block>h2{font-size:1.4rem;margin-bottom:18px}.featured-role>header>h3{font-size:1.25rem}.research-links a{display:inline-block}.research-links span{margin:0 4px}}
+.professional-background{--date-column:12rem;--entry-gap:2rem}
+.professional-background .background-entry{display:grid;grid-template-columns:var(--date-column) minmax(0,1fr);column-gap:var(--entry-gap);row-gap:0;align-items:start;padding:28px 0;border-top:0}
+.professional-background .background-entry+.background-entry{border-top:1px solid var(--rule)}
+.professional-background .background-section-block>h2+.background-entry{padding-top:0}
+.professional-background .dates{margin:0;padding-top:3px;color:var(--muted);font-size:.875rem;line-height:1.6;overflow-wrap:normal}
+.timeline-content{min-width:0}
+.professional-background .timeline-content h3{margin:0 0 7px;font-size:1.125rem;line-height:1.45;font-weight:650;color:var(--ink)}
+.professional-background .featured-role .timeline-content h3{font-size:1.375rem}
+.professional-background .role-institution,.professional-background .role-department{font-size:.9375rem;line-height:1.6;color:var(--muted)}
+.professional-background .role-meta{font-size:.875rem;line-height:1.6}
+.entry-affiliation{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;margin:0}
+.entry-affiliation .role-institution{min-width:0;overflow-wrap:break-word}
+.entry-affiliation .role-meta{margin:0;white-space:nowrap}
+.timeline-content .entry-description{font-size:1rem;line-height:1.7;margin-top:10px}
+@media(max-width:700px){.professional-background .background-entry{grid-template-columns:minmax(0,1fr);column-gap:0;row-gap:9px;padding:24px 0}.professional-background .dates{padding-top:0}.professional-background .featured-role .timeline-content h3{font-size:1.25rem}.entry-affiliation{column-gap:12px}}

@@ -94,19 +94,21 @@ areas = ''
 for area in fhr['areas']:
     references = '<p class="research-links">' + '<span aria-hidden="true"> · </span>'.join(link(ref['url'], ref['label']) for ref in area['links']) + '</p>' if area['links'] else ''
     areas += f'<div class="research-area"><h4>{e(area["title"])}</h4><p>{e(area["description"])}</p>{references}</div>'
+def entry_affiliation(institution, location):
+    return f'<p class="entry-affiliation"><span class="role-institution">{e(institution)}</span><span class="role-meta">{e(location)}</span></p>'
 def earlier_role(role):
     department = '<p class="role-department">' + e(role['department']) + '</p>' if role.get('department') else ''
-    return f'<article class="earlier-role"><h3>{e(role["role"])}</h3><p class="role-institution">{e(role["institution"])}</p>{department}<p class="role-meta">{e(role["location"])}<span aria-hidden="true"> | </span>{e(role["dates"])}</p><p>{e(role["description"])}</p></article>'
+    return f'<article class="earlier-role background-entry"><p class="dates">{e(role["dates"])}</p><div class="timeline-content"><h3>{e(role["role"])}</h3>{entry_affiliation(role["institution"], role["location"])}{department}<p class="entry-description">{e(role["description"])}</p></div></article>'
 earlier = ''.join(earlier_role(role) for role in background['earlier'])
 
 education = ''
 for degree in background['education']:
     focus = '<p class="degree-focus"><strong>Focus areas:</strong> ' + e(degree['focus']) + '</p>' if degree.get('focus') else ''
-    education += f'<article class="academic-entry"><h3>{e(degree["degree"])}</h3><p class="role-institution">{e(degree["institution"])}</p><p class="role-meta">{e(degree["location"])}<span aria-hidden="true"> | </span>{e(degree["dates"])}</p>{focus}</article>'
+    education += f'<article class="academic-entry background-entry"><p class="dates">{e(degree["dates"])}</p><div class="timeline-content"><h3>{e(degree["degree"])}</h3>{entry_affiliation(degree["institution"], degree["location"])}{focus}</div></article>'
 expertise = ''.join(f'<div class="expertise-entry"><dt>{e(category)}</dt><dd>{e(description)}</dd></div>' for category, description in background['expertise'].items())
 cv = heading('Professional experience & technical expertise', 'Professional Background', 'Applied research in radar sensing, signal processing and machine learning.') + f'''<div class="professional-background">
 <section id="experience" class="background-section-block" aria-labelledby="experience-title"><h2 id="experience-title">Professional Experience</h2>
-<article class="featured-role"><header><p class="role-meta">{e(fhr['dates'])}</p><h3>{e(fhr['role'])}</h3><p class="role-institution">{e(fhr['institution'])}</p><p class="role-department">{e(fhr['department'])}</p><p class="role-meta">{e(fhr['location'])}</p></header><p class="role-summary">{e(fhr['summary'])}</p><div class="research-areas">{areas}</div></article></section>
+<article class="featured-role background-entry"><p class="dates">{e(fhr['dates'])}</p><div class="timeline-content"><header><h3>{e(fhr['role'])}</h3><p class="role-institution">{e(fhr['institution'])}</p><p class="role-department">{e(fhr['department'])}</p><p class="role-meta">{e(fhr['location'])}</p></header><p class="role-summary">{e(fhr['summary'])}</p><div class="research-areas">{areas}</div></div></article></section>
 <section class="background-section-block" aria-labelledby="earlier-title"><h2 id="earlier-title">Earlier Professional Experience</h2>{earlier}</section>
 <section id="education" class="background-section-block" aria-labelledby="education-title"><h2 id="education-title">Education</h2>{education}</section>
 <section id="skills" class="background-section-block" aria-labelledby="expertise-title"><h2 id="expertise-title">Technical Expertise</h2><dl class="expertise-list">{expertise}</dl></section>
