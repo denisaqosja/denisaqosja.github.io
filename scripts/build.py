@@ -37,16 +37,19 @@ def heading(kicker, title, intro=''):
 def author_list(items):
     return ', '.join(f'<strong>{e(x)}</strong>' if x == p['name'] else e(x) for x in items)
 def pub_row(x, compact=False, new_tab=False):
-    image_src = 'assets/' + x['image']
+    figure = x if compact else x.get('publication_figure', x)
+    image_src = 'assets/' + figure['image']
     image_url = image_src + '?v=' + asset_version(image_src)
-    figure_source = link(x['figure_source_url'], x['figure_source_label'], new_tab=True) if x.get('figure_source_url') else ''
-    caption = f'<figcaption>{e(x["figure_caption"])} {figure_source}</figcaption>' if x.get('figure_caption') else ''
+    figure_source = link(figure['figure_source_url'], figure['figure_source_label'], new_tab=True) if figure.get('figure_source_url') else ''
+    credit = f' <span class="figure-credit">{e(figure["figure_credit"])}' + (' ' + link(figure['figure_license_url'], 'CC BY 4.0', new_tab=True) if figure.get('figure_license_url') else '') + '</span>' if figure.get('figure_credit') else ''
+    caption = f'<figcaption>{e(figure["figure_caption"])} {figure_source}{credit}</figcaption>' if figure.get('figure_caption') else ''
+    article_class = 'publication' if compact else 'publication publication-detailed'
     detail = '' if compact else f'''<details class="abstract"><summary>Abstract <span aria-hidden="true">+</span></summary><p>{e(x['abstract'])}</p><p class="small">Summary of the published abstract and paper. {link(x['url'], 'Read the original publication')}.</p></details>
     <details class="citation"><summary>BibTeX</summary><pre id="bib-{x['id']}">{e(x['bibtex'])}</pre><button type="button" class="text-button copy-citation" data-copy="bib-{x['id']}">Copy citation</button></details>'''
     pdf = link(x['pdf'], 'PDF', 'resource-link', new_tab=new_tab) if x.get('pdf') else ''
     project = link(x['project_url'], 'Project', 'resource-link', new_tab=new_tab) if x.get('project_url') else ''
-    return f'''<article class="publication" id="{x['id']}" data-search="{e((x['title']+' '+x['topic']+' '+str(x['year'])).lower())}">
-      <figure class="publication-figure"><a class="pub-image" href="{e(image_url)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size figure for {e(x['title'])} (opens in a new tab)"><img src="{e(image_url)}" alt="{e(x['alt'])}" width="640" height="400" loading="lazy"></a>{caption}</figure>
+    return f'''<article class="{article_class}" id="{x['id']}" data-search="{e((x['title']+' '+x['topic']+' '+str(x['year'])).lower())}">
+      <figure class="publication-figure"><a class="pub-image" href="{e(image_url)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size figure for {e(x['title'])} (opens in a new tab)"><img src="{e(image_url)}" alt="{e(figure['alt'])}" width="{figure.get('width',640)}" height="{figure.get('height',400)}" loading="lazy"></a>{caption}</figure>
       <div class="pub-content"><p class="overline">{x['year']} <span>·</span> {e(x['topic'])}</p><h3>{link(x['url'], x['title'], new_tab=new_tab)}</h3>
       <p class="authors">{author_list(x['authors'])}</p><p class="venue">{e(x['venue'])}</p>
       {f'<p class="small">{e(x["note"])}</p>' if x.get('note') else ''}

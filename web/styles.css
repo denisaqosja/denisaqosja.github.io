@@ -58,3 +58,9 @@
 .publication-figure figcaption{font-size:.875rem;line-height:1.55;margin-top:9px}
 .publication-figure figcaption a{white-space:nowrap}
 @media(max-width:600px){.publication-figure{width:100%;max-width:360px}}
+.publication-detailed{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:28px}
+.publication-detailed .publication-figure{width:100%;max-width:none}
+.publication-detailed .pub-image{display:block;aspect-ratio:auto;height:auto;min-height:0}
+.publication-detailed .pub-image img{width:100%;height:auto;aspect-ratio:auto}
+.publication-detailed .figure-credit{display:block;margin-top:4px}
+@media(max-width:700px){.publication-detailed{grid-template-columns:minmax(0,1fr);gap:20px}.publication-detailed .publication-figure{max-width:560px}}

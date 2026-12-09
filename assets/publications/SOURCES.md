@@ -1,4 +1,34 @@
-# Publication figure sources
+# Scientific figures on the Publications page
+
+The dedicated Publications page uses complete native paper figures or original graphics from the author's existing presentation. The About page keeps its existing thumbnails and captions. Figure dimensions are declared individually, and the website preserves their aspect ratios. Each figure opens at full size in a new tab.
+
+## Selected originals and reuse
+
+| Publication | Selected source | Native quality | Reuse and attribution |
+| --- | --- | --- | --- |
+| Doppler resolution | Qosja, Barth and Wagner (2025), Figure 3, page 5, [arXiv:2505.17567v1](https://arxiv.org/pdf/2505.17567v1) | Complete 1988 × 451 embedded PNG | The arXiv record identifies [CC BY 4.0](https://arxiv.org/abs/2505.17567). The caption credits the paper, links to the original and the licence, and states that the figure is unchanged. |
+| SAR synthesis | Qosja, Wagner and O’Hagan (2024), Figure 2, page 2, [arXiv:2405.07776v1](https://arxiv.org/pdf/2405.07776v1) | Complete 1671 × 401 embedded PNG | The arXiv record identifies [CC BY 4.0](https://arxiv.org/abs/2405.07776). The caption credits the paper, links to the original and the licence, and states that the figure is unchanged. |
+| Small-target detection | Scientific recreation based on Wagner et al., [DOI:10.1109/TAES.2023.3253469](https://doi.org/10.1109/TAES.2023.3253469), Sections II-B and III-B | Original 640 × 400 SVG schematic | The source paper is CC BY 4.0. No original photograph is copied. The caption identifies the recreation, links to its scientific basis and states that the geometry is not to scale and R is symbolic. |
+| SAR classification | Denisa Qosja, 2025 research presentation, slide 28, [existing author-provided project asset](../../projects/sar-synthesis/MFR-Seminar_DQ.pptx) | Original 1681 × 1270 accuracy plot, four original 128 × 128 MSTAR inputs; self-contained SVG wrapper | Reused within the author's own website under the author's explicit request to use existing project/presentation assets. The presentation's creator and last-modified-by metadata both name Qosja, Denisa. Slide 28 cites Qosja et al., IEEE Radar Conference 2023, and carries © Fraunhofer FHR. This credit is retained in the caption and SVG description. No general CC licence is asserted for the presentation. |
+
+### Extraction and scientific integrity
+
+- `originals/doppler-figure3.png`: Complete Figure 3 bitmap extracted directly from PDF image xref 98. It retains all four panels in the original order (HR, LR, zero-padded FFT, SR3), every original title, axis, numerical tick and colour bar. No cropping, rearrangement, resampling, recompression or artificial upscaling.
+- `originals/sar-figure2.png`: Complete Figure 2 bitmap extracted directly from PDF image xref 63. It retains the full diffusion/denoising sequence, all arrows, transition equations, timestep labels and endpoint labels. The existing project export is 2092 × 512, but the complete native embedded figure (1671 × 401) is used to avoid promoting a larger raster export as higher native quality. Figure 1 and the existing project pipeline were also inspected as alternatives.
+- `measurement-setup.svg`: Retained as the permitted schematic fallback. The original paper contains radar hardware, measurement-area and drone photographs, but no complete single setup diagram showing the requested geometry was located. Two drones at the same ground position, one above the other, follow the documented experiment. No numerical distance, height or angular parameter is invented.
+- `originals/classification-benchmark.svg`: Combines the original presentation's `ppt/media/image164.png` accuracy-versus-epochs plot with the four MSTAR inputs `image160.png` through `image163.png`, all placed at native pixel dimensions and original aspect ratios. Every plot axis, tick, legend entry and curve is retained unchanged. The SVG wrapper adds only the English label “MSTAR inputs”. The chart compares VGG19, ResNet50, ResNext, EfficientNet, ConvNeXt_1k and ConvNeXt_22k as labelled by the original author. It is presented as a representative experimental comparison, not a reconstruction of all results across all three datasets.
+
+The classification paper's full PDF and conference deck were not accessible through the available public records or local filename search. The existing author presentation provides original scientific graphics explicitly associated with that paper. A low-resolution image of its first page is also embedded in the presentation but is not used as a figure source. The ConvNeXt architecture image in the presentation was inspected; the original benchmark plus inputs was selected because it communicates this publication's comparison more directly without relying on third-party architecture artwork.
+
+The paper PDFs contain template-era publication footers. Caption credits use the verified author lists, publication years and arXiv licence declarations rather than inferring a copyright owner or date from those footers.
+
+Regenerate these assets from the cited source versions with PyMuPDF and Pillow (optional; not required for normal site builds):
+
+```sh
+python3 scripts/extract_publication_sources.py /path/to/doppler.pdf /path/to/sar.pdf projects/sar-synthesis/MFR-Seminar_DQ.pptx
+```
+
+# Existing About-page figures (unchanged)
 
 Each publication uses one self-contained 640 × 400 SVG. SVG text remains vector-based. Original radar and SAR image pixels are embedded as lossless PNGs, without sharpening, enhancement or invented output. The original source documents are not republished with the website.
 

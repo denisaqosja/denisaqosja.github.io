@@ -20,7 +20,18 @@
     "bibtex": "@inproceedings{qosja2025enhancing,\n  title={Enhancing Fourier-based Doppler Resolution with Diffusion Models},\n  author={Qosja, Denisa and Barth, Kilian and Wagner, Simon},\n  booktitle={2025 26th International Radar Symposium (IRS)},\n  year={2025},\n  doi={10.23919/IRS64527.2025.11046167}\n}",
     "figure_caption": "Low-resolution, FFT and diffusion-enhanced range–Doppler maps, from left to right. Selected original panels.",
     "figure_source_url": "https://arxiv.org/pdf/2505.17567#page=5",
-    "figure_source_label": "Paper figure"
+    "figure_source_label": "Paper figure",
+    "publication_figure": {
+      "image": "publications/originals/doppler-figure3.png",
+      "width": 1988,
+      "height": 451,
+      "alt": "Complete original Figure 3: high-resolution reference, low-resolution input, zero-padded FFT reconstruction and SR3 reconstruction, with original range and velocity axes and colour bar.",
+      "figure_caption": "High-resolution reference, low-resolution input, zero-padded FFT and SR3 reconstruction, from left to right.",
+      "figure_source_url": "https://arxiv.org/pdf/2505.17567#page=5",
+      "figure_source_label": "Qosja et al., Figure 3.",
+      "figure_credit": "Reproduced unchanged from the authors’ CC-licensed arXiv version.",
+      "figure_license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
   },
   {
     "id": "sar-diffusion",
@@ -44,7 +55,18 @@
     "bibtex": "@inproceedings{qosja2024sar,\n  title={SAR Image Synthesis with Diffusion Models},\n  author={Qosja, Denisa and Wagner, Simon and O'Hagan, Daniel},\n  booktitle={2024 IEEE Radar Conference (RadarConf24)},\n  year={2024},\n  doi={10.1109/RadarConf2458775.2024.10549257}\n}",
     "figure_caption": "Measured and diffusion-generated MSTAR targets. Selected original samples.",
     "figure_source_url": "https://arxiv.org/pdf/2405.07776#page=5",
-    "figure_source_label": "Paper figure"
+    "figure_source_label": "Paper figure",
+    "publication_figure": {
+      "image": "publications/originals/sar-figure2.png",
+      "width": 1671,
+      "height": 401,
+      "alt": "Original Figure 2 showing the forward diffusion of a SAR image into noise and reverse denoising from noise into SAR imagery, retaining the transition equations and timestep labels.",
+      "figure_caption": "Forward diffusion and reverse denoising illustrated with SAR imagery.",
+      "figure_source_url": "https://arxiv.org/pdf/2405.07776#page=2",
+      "figure_source_label": "Qosja et al., Figure 2.",
+      "figure_credit": "Reproduced unchanged from the authors’ CC-licensed arXiv version.",
+      "figure_license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
   },
   {
     "id": "small-target-detection",
@@ -68,7 +90,16 @@
     "bibtex": "@article{wagner2024small,\n  title={Small Target Detection in a Radar Surveillance System Using Contractive Autoencoders},\n  author={Wagner, Simon and Johannes, Winfried and Qosja, Denisa and Br{\\\"u}ggenwirth, Stefan},\n  journal={IEEE Transactions on Aerospace and Electronic Systems},\n  volume={60},\n  number={1},\n  pages={51--67},\n  year={2024},\n  doi={10.1109/TAES.2023.3253469}\n}",
     "figure_caption": "Radar measurement setup with hovering drones. Schematic recreation; not to scale.",
     "figure_source_url": "https://doi.org/10.1109/TAES.2023.3253469",
-    "figure_source_label": "Based on the paper"
+    "figure_source_label": "Based on the paper",
+    "publication_figure": {
+      "image": "publications/measurement-setup.svg",
+      "width": 640,
+      "height": 400,
+      "alt": "Scientific schematic of a fixed radar observing two drones hovering at the same ground position, one above the other, with lines of sight and a symbolic ground range R. No numerical distance or height is implied.",
+      "figure_caption": "Radar measurement setup with two hovering drones. Schematic recreation; not to scale. R is symbolic.",
+      "figure_source_url": "https://doi.org/10.1109/TAES.2023.3253469",
+      "figure_source_label": "Based on Wagner et al., Sections II-B and III-B."
+    }
   },
   {
     "id": "sar-classification",
@@ -90,6 +121,16 @@
     "bibtex": "@inproceedings{qosja2023benchmarking,\n  title={Benchmarking Convolutional Neural Network Backbones for Target Classification in SAR},\n  author={Qosja, Denisa and Wagner, Simon and Br{\\\"u}ggenwirth, Stefan},\n  booktitle={2023 IEEE Radar Conference (RadarConf23)},\n  pages={1--6},\n  year={2023},\n  doi={10.1109/RadarConf2351548.2023.10149802}\n}",
     "figure_caption": "CNN backbones for SAR target recognition. Conceptual overview.",
     "figure_source_url": "https://doi.org/10.1109/RadarConf2351548.2023.10149802",
-    "figure_source_label": "Related paper"
+    "figure_source_label": "Related paper",
+    "publication_figure": {
+      "image": "publications/originals/classification-benchmark.svg",
+      "width": 2005,
+      "height": 1270,
+      "alt": "Four representative MSTAR input samples alongside the original accuracy-versus-epochs comparison of VGG19, ResNet50, ResNext, EfficientNet, ConvNeXt_1k and ConvNeXt_22k, preserving all axes, legend entries and curves.",
+      "figure_caption": "MSTAR inputs and an experimental comparison of CNN backbones. Original presentation graphics.",
+      "figure_source_url": "projects/sar-synthesis/MFR-Seminar_DQ.pptx",
+      "figure_source_label": "Author presentation, slide 28.",
+      "figure_credit": "Denisa Qosja, 2025. © Fraunhofer FHR. Inputs and plot combined; experimental values unchanged."
+    }
   }
 ]
