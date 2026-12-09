@@ -53,7 +53,6 @@ assert not any(tag=='details' or (tag=='button' and 'copy-citation' in a.get('cl
 assert 'assets/publications.bib' not in home.links
 articles=[a for tag,a in full.elements if tag=='article' and 'publication' in a.get('class','').split()]
 assert [a['id'] for a in articles]==[p['id'] for p in pubs],'All detailed publications must be restored'
-assert all(a.get('data-search') for a in articles),'Publication filtering needs searchable metadata'
 details=[a for tag,a in full.elements if tag=='details']
 assert len(details)==2*len(pubs) and all('open' not in a for a in details),'Abstracts and citations must start collapsed'
 assert len([a for tag,a in full.elements if tag=='button' and 'copy-citation' in a.get('class','').split()])==len(pubs)
@@ -64,7 +63,9 @@ for p in pubs:
     assert p['url'] in home.links and 'https://doi.org/'+p['doi'] in home.links,'Previews need direct paper and DOI links'
 assert any(tag=='a' and a.get('href')=='assets/publications.bib' and 'download' in a for tag,a in full.elements)
 assert (OUT/'assets/publications.bib').read_text().strip()=='\n\n'.join(p['bibtex'] for p in pubs)
-assert 'paper-search' in full.ids and 'publication-count' in full.ids and 'publication-empty' in full.ids
+assert not ({'paper-search','publication-count','publication-empty','result-count','no-results'} & full.ids),'Filtering controls must be absent'
+assert not any(tag=='input' and a.get('type')=='search' for tag,a in full.elements)
+assert '<h1>Publications</h1><p class="lede">Research on learning from radar signals, generating SAR imagery, and recognising targets.</p>' in (OUT/'publications.html').read_text()
 assert not any(tag=='meta' and a.get('http-equiv')=='refresh' for tag,a in full.elements),'Publications must be a full page, not a redirect'
 for name in ['index.html','cv.html','projects.html','publications.html']:
     page=pages[(OUT/name).resolve()]

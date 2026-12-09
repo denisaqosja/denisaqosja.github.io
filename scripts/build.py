@@ -55,8 +55,7 @@ def pub_row(x, new_tab=False):
     <details class="citation"><summary>BibTeX</summary><pre id="bib-{x['id']}">{e(x['bibtex'])}</pre><button type="button" class="text-button copy-citation" data-copy="bib-{x['id']}">Copy citation</button></details>'''
     pdf = link(x['pdf'], 'PDF', 'resource-link', new_tab=new_tab) if x.get('pdf') else ''
     project = link(x['project_url'], 'Project', 'resource-link', new_tab=new_tab) if x.get('project_url') else ''
-    search = ' '.join([x['title'], str(x['year']), x['topic'], x['venue'], *x['authors'], x['summary']]).casefold()
-    return f'''<article class="publication publication-detailed" id="{x['id']}" data-search="{e(search)}">
+    return f'''<article class="publication publication-detailed" id="{x['id']}">
       <figure class="publication-figure"><a class="pub-image" href="{e(image_url)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size figure for {e(x['title'])} (opens in a new tab)"><img src="{e(image_url)}" alt="{e(figure['alt'])}" width="{figure.get('width',640)}" height="{figure.get('height',400)}" loading="lazy"></a>{caption}</figure>
       <div class="pub-content"><p class="overline">{x['year']} <span>·</span> {e(x['topic'])}</p><h3>{link(x['url'], x['title'], new_tab=new_tab)}</h3>
       <p class="authors">{author_list(x['authors'])}</p><p class="venue">{e(x['venue'])}</p>
@@ -88,10 +87,9 @@ home = f'''<section id="about" class="profile" aria-labelledby="name"><div class
 <section class="section background-section"><div><h2>Background</h2><p>I joined Fraunhofer FHR in 2022 after completing my master’s at FAU Erlangen-Nürnberg. My earlier work at Fraunhofer IIS explored synthetic visual data, depth estimation, and image coding.</p>{link('cv.html','Education & experience','section-link',new_tab=True)}</div><div id="contact" class="contact-note"><h2>Get in touch</h2><p>For research discussions and collaboration:</p>{link('mailto:'+p['email'],p['email'],new_tab=True)}<p class="small">{link(p['linkedin'],'LinkedIn',new_tab=True)} · {link(p['orcid'],'ORCID',new_tab=True)}</p></div></section>'''
 render('index.html',p['headline'],home)
 
-publication_content = '<header class="page-heading"><h1>Publications</h1></header>'
+publication_content = '<header class="page-heading"><h1>Publications</h1><p class="lede">Research on learning from radar signals, generating SAR imagery, and recognising targets.</p></header>'
 publication_content += f'''<div class="publication-tools">{link(p['scholar'],'Google Scholar profile','section-link',new_tab=True)}<a href="assets/publications.bib" class="section-link" download>Download bibliography</a></div>
-<div class="publication-search"><label for="paper-search">Filter publications</label><input id="paper-search" type="search" placeholder="Search by title, author, venue or year" aria-controls="publication-list"><p id="publication-count" class="small" role="status" aria-live="polite">{len(pubs)} publications</p></div>
-<div id="publication-list">{''.join(pub_row(x) for x in pubs)}</div><p id="publication-empty" hidden>No publications match your search.</p>'''
+<div id="publication-list">{''.join(pub_row(x) for x in pubs)}</div>'''
 render('publications.html', 'Publications', publication_content)
 
 project_content = heading('Selected code & experiments','Projects','A closer look at the methods, data, and code behind my work.')

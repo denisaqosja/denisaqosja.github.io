@@ -28,22 +28,6 @@ if (menuToggle && mainNavigation) {
 }
 updateNavigationOffset();
 if (siteHeader && 'ResizeObserver' in window) new ResizeObserver(updateNavigationOffset).observe(siteHeader);
-const paperSearch = document.querySelector('#paper-search');
-if (paperSearch) {
-  const papers = [...document.querySelectorAll('#publication-list .publication')];
-  const filterPublications = () => {
-    const terms = paperSearch.value.trim().toLocaleLowerCase('en').split(/\s+/).filter(Boolean);
-    let count = 0;
-    papers.forEach(paper => {
-      paper.hidden = !terms.every(term => paper.dataset.search.includes(term));
-      if (!paper.hidden) count++;
-    });
-    document.querySelector('#publication-count').textContent = `${count} ${count === 1 ? 'publication' : 'publications'}`;
-    document.querySelector('#publication-empty').hidden = count !== 0;
-  };
-  paperSearch.addEventListener('input', filterPublications);
-  filterPublications();
-}
 document.querySelectorAll('.copy-citation').forEach(button => {
   button.addEventListener('click', async () => {
     const text = document.getElementById(button.dataset.copy).textContent;
