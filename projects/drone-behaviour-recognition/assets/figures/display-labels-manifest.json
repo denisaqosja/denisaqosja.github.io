@@ -1,0 +1,1714 @@
+{
+  "display_labels": {
+    "aufRadarZu": "Towards radar",
+    "aufradarZu": "Towards radar",
+    "steigen": "Ascending",
+    "hover": "Hover",
+    "tangential": "Tangential",
+    "accelerate": "Transition",
+    "steady": "Steady",
+    "Climb": "Ascending",
+    "Towards": "Towards radar",
+    "Accelerate": "Transition",
+    "Translational": "Towards radar",
+    "Accelerating": "Transition"
+  },
+  "figures": [
+    {
+      "source": "assets/figures/methodology/poster-learning-pipeline.png",
+      "display": "assets/figures/methodology/poster-learning-pipeline-en.svg",
+      "size": [
+        6353,
+        1173
+      ],
+      "label_regions": [
+        [
+          802,
+          295,
+          490,
+          82
+        ],
+        [
+          1035,
+          1012,
+          98,
+          36
+        ],
+        [
+          2783,
+          1041,
+          99,
+          36
+        ],
+        [
+          2380,
+          212,
+          615,
+          80
+        ],
+        [
+          5366,
+          300,
+          90,
+          378
+        ],
+        [
+          5523,
+          486,
+          386,
+          83
+        ],
+        [
+          5523,
+          968,
+          378,
+          80
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/spectrograms/tangential-type-and-phase.png",
+      "display": "assets/figures/spectrograms/tangential-type-and-phase-en.svg",
+      "size": [
+        1030,
+        422
+      ],
+      "label_regions": [
+        [
+          290,
+          0,
+          320,
+          26
+        ],
+        [
+          68,
+          318,
+          55,
+          26
+        ],
+        [
+          68,
+          373,
+          55,
+          25
+        ],
+        [
+          138,
+          318,
+          55,
+          26
+        ],
+        [
+          138,
+          373,
+          55,
+          25
+        ],
+        [
+          208,
+          318,
+          55,
+          26
+        ],
+        [
+          208,
+          373,
+          55,
+          25
+        ],
+        [
+          278,
+          318,
+          55,
+          26
+        ],
+        [
+          278,
+          373,
+          55,
+          25
+        ],
+        [
+          348,
+          318,
+          55,
+          26
+        ],
+        [
+          348,
+          373,
+          55,
+          25
+        ],
+        [
+          418,
+          318,
+          55,
+          26
+        ],
+        [
+          418,
+          373,
+          55,
+          25
+        ],
+        [
+          488,
+          318,
+          55,
+          26
+        ],
+        [
+          488,
+          373,
+          55,
+          25
+        ],
+        [
+          558,
+          318,
+          55,
+          26
+        ],
+        [
+          558,
+          373,
+          55,
+          25
+        ],
+        [
+          628,
+          318,
+          55,
+          26
+        ],
+        [
+          628,
+          373,
+          55,
+          25
+        ],
+        [
+          698,
+          318,
+          55,
+          26
+        ],
+        [
+          698,
+          373,
+          55,
+          25
+        ],
+        [
+          862,
+          278,
+          168,
+          34
+        ],
+        [
+          862,
+          318,
+          168,
+          33
+        ],
+        [
+          862,
+          364,
+          168,
+          35
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/spectrograms/stft-resolution-example-a.png",
+      "display": "assets/figures/spectrograms/stft-resolution-example-a-en.svg",
+      "size": [
+        1193,
+        490
+      ],
+      "label_regions": [
+        [
+          260,
+          0,
+          690,
+          28
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/spectrograms/stft-resolution-example-b.png",
+      "display": "assets/figures/spectrograms/stft-resolution-example-b-en.svg",
+      "size": [
+        1193,
+        490
+      ],
+      "label_regions": [
+        [
+          260,
+          0,
+          690,
+          28
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/architectures/tcn-report.png",
+      "display": "assets/figures/architectures/tcn-report-en.svg",
+      "size": [
+        1037,
+        236
+      ],
+      "label_regions": [
+        [
+          965,
+          72,
+          57,
+          32
+        ],
+        [
+          965,
+          185,
+          57,
+          30
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/architectures/cvt-report.png",
+      "display": "assets/figures/architectures/cvt-report-en.svg",
+      "size": [
+        1037,
+        291
+      ],
+      "label_regions": [
+        [
+          945,
+          83,
+          64,
+          28
+        ],
+        [
+          945,
+          212,
+          64,
+          29
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/continuous-sequence-predictions.png",
+      "display": "assets/figures/results/continuous-sequence-predictions-en.svg",
+      "size": [
+        1846,
+        1279
+      ],
+      "label_regions": [
+        [
+          500,
+          0,
+          800,
+          43
+        ],
+        [
+          0,
+          100,
+          40,
+          340
+        ],
+        [
+          20,
+          600,
+          31,
+          230
+        ],
+        [
+          20,
+          968,
+          31,
+          230
+        ],
+        [
+          590,
+          500,
+          630,
+          33
+        ],
+        [
+          650,
+          889,
+          510,
+          32
+        ],
+        [
+          820,
+          1238,
+          200,
+          40
+        ],
+        [
+          1120,
+          548,
+          117,
+          24
+        ],
+        [
+          1300,
+          548,
+          65,
+          24
+        ],
+        [
+          1428,
+          548,
+          88,
+          24
+        ],
+        [
+          1568,
+          548,
+          95,
+          24
+        ],
+        [
+          1430,
+          935,
+          98,
+          22
+        ],
+        [
+          1599,
+          935,
+          63,
+          22
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/00.png",
+      "display": "assets/figures/results/prediction-frames/00-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/01.png",
+      "display": "assets/figures/results/prediction-frames/01-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/02.png",
+      "display": "assets/figures/results/prediction-frames/02-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/03.png",
+      "display": "assets/figures/results/prediction-frames/03-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/04.png",
+      "display": "assets/figures/results/prediction-frames/04-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/05.png",
+      "display": "assets/figures/results/prediction-frames/05-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/06.png",
+      "display": "assets/figures/results/prediction-frames/06-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/07.png",
+      "display": "assets/figures/results/prediction-frames/07-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/08.png",
+      "display": "assets/figures/results/prediction-frames/08-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/09.png",
+      "display": "assets/figures/results/prediction-frames/09-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/10.png",
+      "display": "assets/figures/results/prediction-frames/10-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/11.png",
+      "display": "assets/figures/results/prediction-frames/11-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/12.png",
+      "display": "assets/figures/results/prediction-frames/12-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/13.png",
+      "display": "assets/figures/results/prediction-frames/13-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/14.png",
+      "display": "assets/figures/results/prediction-frames/14-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/15.png",
+      "display": "assets/figures/results/prediction-frames/15-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/16.png",
+      "display": "assets/figures/results/prediction-frames/16-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/17.png",
+      "display": "assets/figures/results/prediction-frames/17-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/18.png",
+      "display": "assets/figures/results/prediction-frames/18-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/19.png",
+      "display": "assets/figures/results/prediction-frames/19-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/20.png",
+      "display": "assets/figures/results/prediction-frames/20-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/21.png",
+      "display": "assets/figures/results/prediction-frames/21-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/22.png",
+      "display": "assets/figures/results/prediction-frames/22-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/23.png",
+      "display": "assets/figures/results/prediction-frames/23-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/24.png",
+      "display": "assets/figures/results/prediction-frames/24-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/25.png",
+      "display": "assets/figures/results/prediction-frames/25-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/26.png",
+      "display": "assets/figures/results/prediction-frames/26-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/27.png",
+      "display": "assets/figures/results/prediction-frames/27-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/28.png",
+      "display": "assets/figures/results/prediction-frames/28-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/29.png",
+      "display": "assets/figures/results/prediction-frames/29-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/30.png",
+      "display": "assets/figures/results/prediction-frames/30-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/31.png",
+      "display": "assets/figures/results/prediction-frames/31-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/32.png",
+      "display": "assets/figures/results/prediction-frames/32-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/33.png",
+      "display": "assets/figures/results/prediction-frames/33-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/34.png",
+      "display": "assets/figures/results/prediction-frames/34-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/35.png",
+      "display": "assets/figures/results/prediction-frames/35-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/36.png",
+      "display": "assets/figures/results/prediction-frames/36-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/37.png",
+      "display": "assets/figures/results/prediction-frames/37-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "assets/figures/results/prediction-frames/38.png",
+      "display": "assets/figures/results/prediction-frames/38-en.svg",
+      "size": [
+        1800,
+        900
+      ],
+      "label_regions": [
+        [
+          0,
+          0,
+          1800,
+          50
+        ],
+        [
+          0,
+          180,
+          50,
+          570
+        ],
+        [
+          900,
+          180,
+          50,
+          570
+        ],
+        [
+          0,
+          845,
+          1800,
+          55
+        ]
+      ]
+    }
+  ]
+}

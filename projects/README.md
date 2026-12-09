@@ -8,6 +8,11 @@ projects/
     index.html
     citation.bib
     figures/
+  drone-behaviour-recognition/
+    index.html
+    assets/
+    scripts/
+    tests/
 ```
 
 The build copies this directory unchanged to `dist/projects/`. A directory named
@@ -27,3 +32,19 @@ publication resource links on the homepage and Publications page will include it
 Build and verify with `python3 scripts/build.py` and `python3 scripts/check.py`.
 For local preview, run `python3 -m http.server 8000 --directory dist` and open
 `http://localhost:8000/projects/sar-synthesis/`.
+
+The drone page was migrated from `denisaqosja/drone-behavior-recognition` at
+commit `9d42b70dc618e2f107dc2837697c7e95ee400853`. All scientific images, videos,
+predictions, styles and interaction scripts are preserved byte-for-byte. The
+initial empty modal-image alt text now has a fallback description, and its README
+explains the portfolio publishing workflow. Its homepage/project links use
+`projects/drone-behaviour-recognition/`; future edits belong in this directory.
+
+A project with `project_url` in `content/projects.json` links directly from the
+homepage to its standalone page. `image_url` can reference that project's own
+assets, avoiding a shared image dependency or duplicate preview files.
+
+The former drone project URL is retained by
+`redirects/drone-behavior-recognition/index.html`, copied to the deployment root.
+It redirects to the new project page while retaining the query and section anchor.
+After the standalone repository is removed, the account website serves this path.

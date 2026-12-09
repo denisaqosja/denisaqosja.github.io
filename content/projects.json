@@ -62,5 +62,28 @@
     "repo": "https://github.com/denisaqosja/RadarSignalProcessing",
     "related": "doppler-diffusion",
     "interactive": true
+  },
+  {
+    "id": "drone-behaviour-recognition",
+    "title": "Radar-Based Drone Behaviour Recognition",
+    "subtitle": "Multi-task learning from radar micro-Doppler signatures",
+    "tags": [
+      "Radar",
+      "Multi-task learning",
+      "Drone behaviour"
+    ],
+    "image_url": "projects/drone-behaviour-recognition/assets/videos/drone-urban-poster.png",
+    "image_width": 1920,
+    "image_height": 1080,
+    "alt": "Urban environment from the simulated drone flight sequence",
+    "caption": "Urban view from the simulated flight sequence used in the project demonstration.",
+    "abstract": "This work investigates the potential of radar time–frequency representations for jointly recognising flight manoeuvres and their associated phases through multi-task deep learning.",
+    "details": [
+      "Joint recognition of manoeuvre type and phase.",
+      "Comparison of ResNet18, TCN and CvT on simulated radar data.",
+      "Synchronised urban and close-up flight visualisation with manoeuvre and phase predictions."
+    ],
+    "repo": "https://github.com/denisaqosja/denisaqosja.github.io/tree/main/projects/drone-behaviour-recognition",
+    "project_url": "projects/drone-behaviour-recognition/"
   }
 ]
