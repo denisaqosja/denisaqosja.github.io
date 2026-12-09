@@ -10,22 +10,39 @@
       {
         "title": "Radar Signal Processing and Target Detection",
         "description": "Investigation of radar signal processing and learning-based approaches for detecting weak targets in challenging clutter environments. Research involved range–Doppler processing, background modelling and the development of autoencoder-based target detection methods.",
-        "links": [{"url": "publications.html#small-target-detection", "label": "Small-target detection publication"}]
+        "links": [
+          {
+            "url": "publications.html#small-target-detection",
+            "label": "Small-target detection publication"
+          }
+        ]
       },
       {
         "title": "Radar-Based Target Type and Behaviour Recognition",
         "description": "Development of deep learning methods for radar-based target recognition, including SAR target classification and drone flight behaviour recognition using micro-Doppler signatures. Particular emphasis was placed on time–frequency representations, temporal modelling, multi-task learning and model interpretability.",
         "links": [
-          {"url": "projects/drone-behaviour-recognition/", "label": "Drone Behaviour Recognition project"},
-          {"url": "publications.html#sar-classification", "label": "SAR target classification publication"}
+          {
+            "url": "projects/drone-behaviour-recognition/",
+            "label": "Drone Behaviour Recognition project"
+          },
+          {
+            "url": "publications.html#sar-classification",
+            "label": "SAR target classification publication"
+          }
         ]
       },
       {
         "title": "Generative Models and Radar Signal Enhancement",
         "description": "Investigation of generative modelling techniques for enhancing resolution in range–Doppler maps and generating synthetic training data. Research included diffusion-based Doppler resolution enhancement, synthetic SAR image generation and complex-valued neural networks for radar signal reconstruction.",
         "links": [
-          {"url": "projects/sar-synthesis/", "label": "SAR Image Synthesis project"},
-          {"url": "publications.html#doppler-diffusion", "label": "Doppler Resolution Enhancement publication"}
+          {
+            "url": "projects/sar-synthesis/",
+            "label": "SAR Image Synthesis project"
+          },
+          {
+            "url": "publications.html#doppler-diffusion",
+            "label": "Doppler Resolution Enhancement publication"
+          }
         ]
       },
       {
@@ -69,7 +86,7 @@
   "expertise": {
     "Digital & Statistical Signal Processing": "Digital and statistical signal processing, FFT, spectral estimation, digital filtering, matched filtering, time–frequency analysis (STFT, wavelets), image and video signal processing.",
     "Radar Systems & Algorithms": "Radar operating principles, electromagnetic wave propagation, radar equation, radar waveforms, pulse compression, range–Doppler processing, range and Doppler resolution and ambiguities, CFAR detection, micro-Doppler analysis, radar performance evaluation and ROC analysis.",
-    "Machine Learning & Computer Vision": "CNNs, Transformers, temporal convolutional networks, autoencoders, complex-valued neural networks, generative models (GANs, diffusion models), classification, detection, semantic segmentation, multi-task learning, multimodal learning, transfer learning and explainable AI.",
+    "Machine Learning & Computer Vision": "CNNs, Transformers, temporal convolutional networks, autoencoders, complex-valued neural networks, generative models (GANs, diffusion models), classification, detection, semantic segmentation, multimodal learning, transfer learning and explainable AI.",
     "Machine Learning Engineering": "Reproducible training pipelines, memory-efficient data loading, model optimisation, GPU computing, experiment tracking (TensorBoard, Weights & Biases), model evaluation and performance benchmarking.",
     "Programming, Frameworks & Development Tools": "Python, MATLAB, C++ (basic knowledge), PyTorch, NumPy, SciPy, scikit-learn, OpenCV, Git, Linux, Docker, Conda and CUDA."
   }
