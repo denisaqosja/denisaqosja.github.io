@@ -70,12 +70,23 @@
   "layout": {
     "size": [
       920,
-      550
+      406
     ],
+    "diffusion_size": [
+      892,
+      214.0586475164572
+    ],
+    "sample_display_size": [
+      98,
+      98
+    ],
+    "sample_gap": 10,
     "bottom_panel_widths": [
-      552,
-      316
+      422,
+      210
     ],
-    "bottom_gap": 24
+    "bottom_gap": 34,
+    "row_gap": 14,
+    "vertical_alignment": "t-SNE centre aligned with SAR image centres"
   }
 }

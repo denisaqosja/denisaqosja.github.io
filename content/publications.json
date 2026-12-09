@@ -60,7 +60,7 @@
     "publication_figure": {
       "image": "publications/sar-research/sar-research-composite.svg",
       "width": 920,
-      "height": 550,
+      "height": 406,
       "alt": "Original forward diffusion and reverse denoising figure; BMP2 SAR samples generated at azimuths of 30°, 60°, 90° and 180°; and the project’s original measured-versus-generated t-SNE plot.",
       "figure_caption": "Diffusion process, azimuth-conditioned BMP2 generation and measured/generated t-SNE.",
       "figure_source_url": "projects/sar-synthesis/",

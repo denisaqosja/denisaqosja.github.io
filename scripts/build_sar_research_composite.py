@@ -66,26 +66,45 @@ def build(output):
         assert trimmed.size == (610, 449)
     (output / 'tsne-real-vs-synthetic-trimmed.png').write_bytes(tsne_data)
 
-    body = '<rect width="920" height="550" fill="white"/>'
-    body += '<g font-family="Arial, sans-serif" font-size="21" font-weight="500" fill="#34414b"><text x="14" y="26">Forward diffusion and reverse denoising</text><text x="14" y="284">Azimuth-conditioned generation · BMP2</text><text x="590" y="284">t-SNE: measured vs generated</text></g>'
-    body += svg_image(diffusion['image'], 14, 38, 892, 892 * 401 / 1671)
-    # Bottom panels: 552px (63.6%) / 316px (36.4%), separated by a 24px gap.
-    row_y = 300
-    tsne_height = 316 * 449 / 610
-    sample_y = row_y + (tsne_height - 166) / 2
-    for (angle, _, data), x in zip(crops, [22, 158, 294, 430]):
-        body += svg_image(data, x, sample_y, 128, 128)
-        body += f'<text x="{x + 64}" y="{sample_y + 156:.3f}" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#34414b">{angle}°</text>'
-    body += svg_image(tsne_data, 590, row_y, 316, tsne_height)
-    (output / 'sar-research-composite.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550" role="img" aria-labelledby="title desc">
+    canvas_width, canvas_height = 920, 406
+    diffusion_y, diffusion_width = 10, 892
+    diffusion_height = diffusion_width * 401 / 1671
+    # Keep the diffusion panel at its previous size. Bottom tiles are 23.4%
+    # smaller and the t-SNE is 33.5% smaller, with no source-pixel resampling.
+    sample_size, sample_gap, panel_gap, tsne_width = 98, 10, 34, 210
+    sample_group_width = 4 * sample_size + 3 * sample_gap
+    bottom_width = sample_group_width + panel_gap + tsne_width
+    sample_x = (canvas_width - bottom_width) / 2
+    tsne_x = sample_x + sample_group_width + panel_gap
+    row_y = diffusion_y + diffusion_height + 14
+    tsne_height = tsne_width * 449 / 610
+    # Centre against the SAR images themselves, retaining angle labels below.
+    sample_y = row_y + (tsne_height - sample_size) / 2
+    body = f'<rect width="{canvas_width}" height="{canvas_height}" fill="white"/>'
+    body += svg_image(diffusion['image'], 14, diffusion_y, diffusion_width, diffusion_height)
+    for index, (angle, _, data) in enumerate(crops):
+        x = sample_x + index * (sample_size + sample_gap)
+        body += svg_image(data, x, sample_y, sample_size, sample_size)
+        body += f'<text x="{x + sample_size / 2}" y="{sample_y + sample_size + 24:.3f}" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#34414b">{angle}°</text>'
+    body += svg_image(tsne_data, tsne_x, row_y, tsne_width, tsne_height)
+    (output / 'sar-research-composite.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="{canvas_width}" height="{canvas_height}" viewBox="0 0 {canvas_width} {canvas_height}" role="img" aria-labelledby="title desc">
 <title id="title">SAR diffusion, azimuth-conditioned generation and distribution analysis</title>
-<desc id="desc">Top: the complete original forward diffusion and reverse denoising figure from the paper PDF in the SAR Image Synthesis project repository, with original transition arrows, equations and timestep labels. Bottom left: four original BMP2 generated SAR samples from the top row of generated-azimuths-early.png, at the exact azimuths 30, 60, 90 and 180 degrees documented on the project webpage. Bottom right: the project's original joint t-SNE plot of measured and synthetic SAR images, retaining every point, marker, colour, axis, title and real/synthetic colour scale. Only blank outer margins have been trimmed from the plot. The azimuth and t-SNE panels are project analyses associated with the publication; they are not described as numbered figures from the conference paper. No SAR samples or experimental data have been generated, rotated or approximated for this composite. Original pixel data and aspect ratios are preserved; headings and angle annotations are vector text.</desc>
+<desc id="desc">Top: the complete original forward diffusion and reverse denoising figure from the paper PDF in the SAR Image Synthesis project repository, with original transition arrows, equations and timestep labels. Bottom left: four original BMP2 generated SAR samples from the top row of generated-azimuths-early.png, at the exact azimuths 30, 60, 90 and 180 degrees documented on the project webpage. Bottom right: the project's original joint t-SNE plot of measured and synthetic SAR images, retaining every point, marker, colour, axis, title and real/synthetic colour scale. Only blank outer margins have been trimmed from the plot. The azimuth and t-SNE panels are project analyses associated with the publication; they are not described as numbered figures from the conference paper. No SAR samples or experimental data have been generated, rotated or approximated for this composite. Original pixel data and aspect ratios are preserved; angle annotations are vector text. Added panel headings are omitted. The smaller bottom-row figures are horizontally grouped and vertically centred without stretching.</desc>
 {body}</svg>\n''')
     manifest = {
         'diffusion': {'source': 'Qosja_SAR Image Synthesis with Diffusion Models.pdf', 'page': 2, 'xref': 34, 'size': [1671, 401]},
         'samples': [{'class': 'BMP2', 'angle_degrees': angle, 'source': 'figures/generated-azimuths-early.png', 'crop': list(bbox)} for angle, bbox, _ in crops],
         'tsne': {'source': 'figures/tsne-real-vs-synthetic.png', 'crop': list(tsne_bbox), 'size': [610, 449]},
-        'layout': {'size': [920, 550], 'bottom_panel_widths': [552, 316], 'bottom_gap': 24},
+        'layout': {
+            'size': [canvas_width, canvas_height],
+            'diffusion_size': [diffusion_width, diffusion_height],
+            'sample_display_size': [sample_size, sample_size],
+            'sample_gap': sample_gap,
+            'bottom_panel_widths': [sample_group_width, tsne_width],
+            'bottom_gap': panel_gap,
+            'row_gap': 14,
+            'vertical_alignment': 't-SNE centre aligned with SAR image centres',
+        },
     }
     (output / 'sar-research-sources.json').write_text(json.dumps(manifest, indent=2) + '\n')
     print('Built SAR composite from original project assets; all four exact BMP2 angles available.')
