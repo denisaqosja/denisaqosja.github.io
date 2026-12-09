@@ -124,13 +124,13 @@
     "figure_source_url": "https://doi.org/10.1109/RadarConf2351548.2023.10149802",
     "figure_source_label": "Related paper",
     "publication_figure": {
-      "image": "publications/originals/classification-benchmark.svg",
-      "width": 2005,
-      "height": 1270,
-      "alt": "Four representative MSTAR input samples alongside the original accuracy-versus-epochs comparison of VGG19, ResNet50, ResNext, EfficientNet, ConvNeXt_1k and ConvNeXt_22k, preserving all axes, legend entries and curves.",
-      "figure_caption": "MSTAR inputs and an experimental comparison of CNN backbones. Original presentation graphics.",
-      "figure_source_url": "projects/sar-synthesis/MFR-Seminar_DQ.pptx",
-      "figure_source_label": "Author presentation, slide 28."
+      "image": "publications/originals/classification-figure1.png",
+      "width": 1240,
+      "height": 1180,
+      "alt": "Original Figure 1 from the paper: SAR samples are augmented and passed to a pretrained model during training; a trained model predicts the target class during inference, alongside the original MSTAR maximum-accuracy comparison of CNN backbones.",
+      "figure_caption": "Training and inference framework for SAR target classification.",
+      "figure_source_url": "https://doi.org/10.1109/RadarConf2351548.2023.10149802",
+      "figure_source_label": "Qosja et al., Figure 1."
     }
   }
 ]
