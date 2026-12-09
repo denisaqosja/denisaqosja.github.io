@@ -92,7 +92,7 @@ background = read('background')
 fhr = background['fhr']
 areas = ''
 for area in fhr['areas']:
-    references = '<p class="research-links">' + '<span aria-hidden="true"> · </span>'.join(link(ref['url'], ref['label']) for ref in area['links']) + '</p>' if area['links'] else ''
+    references = '<p class="research-links">' + '<span aria-hidden="true"> · </span>'.join(link(ref['url'], ref['label'], new_tab=True) for ref in area['links']) + '</p>' if area['links'] else ''
     areas += f'<div class="research-area"><h4>{e(area["title"])}</h4><p>{e(area["description"])}</p>{references}</div>'
 def entry_affiliation(institution, location):
     return f'<p class="entry-affiliation"><span class="role-institution">{e(institution)}</span><span class="role-meta">{e(location)}</span></p>'
