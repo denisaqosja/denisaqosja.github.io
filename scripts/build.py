@@ -36,6 +36,14 @@ def heading(kicker, title, intro=''):
     return f'<header class="page-heading"><p class="eyebrow">{kicker}</p><h1>{title}</h1>' + (f'<p class="lede">{intro}</p>' if intro else '') + '</header>'
 def author_list(items):
     return ', '.join(f'<strong>{e(x)}</strong>' if x == p['name'] else e(x) for x in items)
+def pub_preview(x):
+    figure = x.get('publication_figure', x)
+    image_src = 'assets/' + figure['image']
+    image_url = image_src + '?v=' + asset_version(image_src)
+    return f'''<article class="publication-preview" id="{x['id']}">
+      <a class="publication-thumbnail" href="publications.html#{x['id']}" aria-label="Publication details: {e(x['title'])}"><img src="{e(image_url)}" alt="{e(figure['alt'])}" width="{figure.get('width',640)}" height="{figure.get('height',400)}" loading="lazy"></a>
+      <div class="publication-preview-content"><header class="publication-preview-heading"><h3>{link('publications.html#'+x['id'], x['title'])}</h3><p class="publication-preview-meta">{e(x['venue'])} <span>·</span> {x['year']}</p></header>
+      <p class="pub-summary">{e(x['summary'])}</p><div class="publication-preview-links">{link(x['url'], 'Paper', new_tab=True)}{link('https://doi.org/'+x['doi'], 'DOI', new_tab=True)}</div></div></article>'''
 def pub_row(x, new_tab=False):
     figure = x.get('publication_figure', x)
     image_src = 'assets/' + figure['image']
@@ -47,7 +55,8 @@ def pub_row(x, new_tab=False):
     <details class="citation"><summary>BibTeX</summary><pre id="bib-{x['id']}">{e(x['bibtex'])}</pre><button type="button" class="text-button copy-citation" data-copy="bib-{x['id']}">Copy citation</button></details>'''
     pdf = link(x['pdf'], 'PDF', 'resource-link', new_tab=new_tab) if x.get('pdf') else ''
     project = link(x['project_url'], 'Project', 'resource-link', new_tab=new_tab) if x.get('project_url') else ''
-    return f'''<article class="publication publication-detailed" id="{x['id']}">
+    search = ' '.join([x['title'], str(x['year']), x['topic'], x['venue'], *x['authors'], x['summary']]).casefold()
+    return f'''<article class="publication publication-detailed" id="{x['id']}" data-search="{e(search)}">
       <figure class="publication-figure"><a class="pub-image" href="{e(image_url)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size figure for {e(x['title'])} (opens in a new tab)"><img src="{e(image_url)}" alt="{e(figure['alt'])}" width="{figure.get('width',640)}" height="{figure.get('height',400)}" loading="lazy"></a>{caption}</figure>
       <div class="pub-content"><p class="overline">{x['year']} <span>·</span> {e(x['topic'])}</p><h3>{link(x['url'], x['title'], new_tab=new_tab)}</h3>
       <p class="authors">{author_list(x['authors'])}</p><p class="venue">{e(x['venue'])}</p>
@@ -60,7 +69,7 @@ def render(file, title, content):
         ('index.html#about', 'About', 'index.html'),
         ('cv.html', 'Experience', 'cv.html'),
         ('projects.html', 'Projects', 'projects.html'),
-        ('index.html#publications', 'Publications', None),
+        ('publications.html', 'Publications', 'publications.html'),
     ]
     nav = ''.join(f'<a href="{href}"'+(' aria-current="page"' if current == file else '')+f'>{label}</a>' for href,label,current in navigation)
     nav += link('assets/Denisa-Qosja-CV.pdf', 'CV', new_tab=True)
@@ -74,14 +83,16 @@ def render(file, title, content):
 <footer class="site-footer container"><span>© 2026 Denisa Qosja</span><div>{link(p['scholar'],'Google Scholar')}{link(p['github'],'GitHub')}{link(p['orcid'],'ORCID')}</div></footer><p class="sr-only" id="announcement" role="status" aria-live="polite"></p></body></html>''')
 
 home = f'''<section id="about" class="profile" aria-labelledby="name"><div class="profile-heading"><p class="eyebrow">About me</p><h1 id="name">{e(p['name'])}</h1><p class="profile-role">{e(p['headline'])}<span aria-hidden="true"> · </span>{link('https://www.fhr.fraunhofer.de/en.html',p['affiliation'],new_tab=True)}</p></div><img class="profile-photo" src="assets/denisa-qosja.jpg" alt="Portrait of Denisa Qosja" width="640" height="720" fetchpriority="high"><div class="profile-bio">{''.join('<p>'+e(paragraph)+'</p>' for paragraph in p['about'])}</div><div id="research" class="profile-keywords" aria-label="Research keywords">{tags(p['interests'])}</div><div class="profile-meta"><nav class="profile-resources" aria-label="Profile links">{profile_icon('mailto:'+p['email'],'Email',new_tab=True)}{profile_icon(p['scholar'],'Google Scholar',new_tab=True)}{profile_icon(p['github'],'GitHub',new_tab=True)}{profile_icon(p['linkedin'],'LinkedIn',new_tab=True)}{profile_icon('assets/Denisa-Qosja-CV.pdf','CV',new_tab=True)}</nav></div></section>
-<section id="publications" class="section" aria-labelledby="publications-title"><div class="section-title"><div><p class="eyebrow">Research</p><h2 id="publications-title">Publications</h2></div></div><div class="publication-tools">{link(p['scholar'],'Google Scholar profile','section-link',new_tab=True)}<a href="assets/publications.bib" class="section-link" download>Download bibliography</a></div><div id="publication-list">{''.join(pub_row(x,new_tab=True) for x in pubs)}</div></section>
-<section class="section"><div class="section-title"><div><p class="eyebrow">From research to code</p><h2>Open-source projects</h2></div>{link('projects.html','Explore projects','section-link',new_tab=True)}</div><div class="project-index">{''.join(f'<a href="{e(x.get("project_url") or ("projects.html#"+x["id"]))}" target="_blank" rel="noopener noreferrer"><h3>{e(x["title"])}</h3><p>{e(x["subtitle"])}</p><span>View project<span class="sr-only"> (opens in a new tab)</span></span></a>' for x in projects)}</div></section>
+<section class="section"><div class="section-title"><div><h2>Projects</h2></div>{link('projects.html','Explore projects','section-link',new_tab=True)}</div><div class="project-index">{''.join(f'<a href="{e(x.get("project_url") or ("projects.html#"+x["id"]))}" target="_blank" rel="noopener noreferrer"><h3>{e(x["title"])}</h3><p>{e(x["subtitle"])}</p><span>View project<span class="sr-only"> (opens in a new tab)</span></span></a>' for x in projects)}</div></section>
+<section id="publications" class="section" aria-labelledby="publications-title"><div class="section-title"><h2 id="publications-title">Publications</h2>{link('publications.html','Explore publications','section-link',new_tab=True)}</div><div class="publication-previews">{''.join(pub_preview(x) for x in pubs)}</div></section>
 <section class="section background-section"><div><h2>Background</h2><p>I joined Fraunhofer FHR in 2022 after completing my master’s at FAU Erlangen-Nürnberg. My earlier work at Fraunhofer IIS explored synthetic visual data, depth estimation, and image coding.</p>{link('cv.html','Education & experience','section-link',new_tab=True)}</div><div id="contact" class="contact-note"><h2>Get in touch</h2><p>For research discussions and collaboration:</p>{link('mailto:'+p['email'],p['email'],new_tab=True)}<p class="small">{link(p['linkedin'],'LinkedIn',new_tab=True)} · {link(p['orcid'],'ORCID',new_tab=True)}</p></div></section>'''
 render('index.html',p['headline'],home)
 
-# Preserve the old page and individual-publication bookmarks without duplicating entries.
-(OUT/'publications.html').write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Publications — new location | Denisa Qosja</title><link rel="canonical" href="index.html#publications"><script>const publicationIds={json.dumps([x['id'] for x in pubs])};location.replace('index.html'+(publicationIds.includes(location.hash.slice(1))?location.hash:'#publications'));</script><meta http-equiv="refresh" content="0;url=index.html#publications"></head><body><main><h1>Publications</h1><p>Publications are now part of the About page. <a href="index.html#publications">View publications, abstracts and citations</a>.</p></main></body></html>''')
+publication_content = '<header class="page-heading"><h1>Publications</h1></header>'
+publication_content += f'''<div class="publication-tools">{link(p['scholar'],'Google Scholar profile','section-link',new_tab=True)}<a href="assets/publications.bib" class="section-link" download>Download bibliography</a></div>
+<div class="publication-search"><label for="paper-search">Filter publications</label><input id="paper-search" type="search" placeholder="Search by title, author, venue or year" aria-controls="publication-list"><p id="publication-count" class="small" role="status" aria-live="polite">{len(pubs)} publications</p></div>
+<div id="publication-list">{''.join(pub_row(x) for x in pubs)}</div><p id="publication-empty" hidden>No publications match your search.</p>'''
+render('publications.html', 'Publications', publication_content)
 
 project_content = heading('Selected code & experiments','Projects','A closer look at the methods, data, and code behind my work.')
 project_content += '<nav class="project-jumps" aria-label="Projects">'+''.join(link('#'+x['id'],x['title']) for x in projects)+'</nav>'
@@ -89,7 +100,7 @@ for x in projects:
     related = ''
     if x.get('related'):
         paper = next(y for y in pubs if y['id'] == x['related'])
-        related = f'<p class="related"><strong>Related research:</strong> {link("index.html#"+paper["id"],paper["title"])}.</p>'
+        related = f'<p class="related"><strong>Related research:</strong> {link("publications.html#"+paper["id"],paper["title"])}.</p>'
     image_src = x.get('image_url') or ('assets/' + x['image'])
     interactive = '''<div class="demo"><div class="demo-heading"><h3>Explore a Doppler response</h3><span>Interactive illustration</span></div><p>Change a point target’s radial velocity to see its Doppler peak shift.</p><label for="velocity">Radial velocity <output id="velocity-value" for="velocity">3.0 m/s</output></label><input id="velocity" type="range" min="-10" max="10" value="3" step="0.1"><svg id="doppler-demo" viewBox="0 0 760 240" role="img" aria-labelledby="demo-title demo-desc"><title id="demo-title">Illustrative Doppler response</title><desc id="demo-desc">A point target peak plotted against velocity, from minus ten to ten metres per second.</desc><g id="demo-grid"></g><path id="demo-path" fill="none" stroke="#187c81" stroke-width="3"/><text x="380" y="233" text-anchor="middle">Radial velocity (m/s)</text></svg><p class="small">Analytical, normalized sinc-squared response for a single point target, shown as an interactive concept illustration.</p><noscript><p>Enable JavaScript to use the velocity slider.</p></noscript></div>''' if x.get('interactive') else ''
     project_content += f'''<article id="{x['id']}" class="project-detail"><div class="project-heading"><p class="eyebrow">{e(x['subtitle'])}</p><h2>{e(x['title'])}</h2>{tags(x['tags'])}</div><div class="project-body"><div><h3>Abstract</h3><p>{e(x['abstract'])}</p><h3 class="subheading">What’s inside</h3><ul class="feature-list">{''.join('<li>'+e(d)+'</li>' for d in x['details'])}</ul><div class="resource-links">{link(x['project_url'],'Project webpage','button') if x.get('project_url') else ''}{link(x['repo'],'View repository','resource-link' if x.get('project_url') else 'button')}{link(x['results'],'Reconstruction visualizations','resource-link') if x.get('results') else ''}</div></div><figure class="project-figure"><a href="{e(image_src)}" aria-label="Open full-size visualization: {e(x['title'])}"><img src="{e(image_src)}" alt="{e(x['alt'])}" width="{x.get('image_width',840)}" height="{x.get('image_height',520)}" loading="lazy"></a><figcaption>{e(x['caption'])}</figcaption></figure></div>{related}{interactive}</article>'''
@@ -130,4 +141,4 @@ shutil.copytree(ROOT/'redirects',OUT,dirs_exist_ok=True)
 for x in pubs:
     (OUT/'assets'/'citations'/(x['id']+'.bib')).write_text(x['bibtex']+'\n')
 (OUT/'assets'/'publications.bib').write_text('\n\n'.join(x['bibtex'] for x in pubs)+'\n')
-print('Built 3 portfolio pages, the publications redirect and standalone project pages in '+str(OUT))
+print('Built 4 portfolio pages and standalone project pages in '+str(OUT))

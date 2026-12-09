@@ -34,7 +34,7 @@ Publishing setup follows [GitHub’s Pages documentation](https://docs.github.co
 | `content/projects.json` | Project abstracts, repository links, descriptions, figures |
 | `web/styles.css` | Typography, colors, responsive layouts, print styles |
 | `web/main.js` | Mobile navigation, section scrolling, citation copy, Doppler illustration |
-| `scripts/build.py` | Generates About, Professional Background and Projects, the legacy publications redirect and bibliography |
+| `scripts/build.py` | Generates About, Professional Background, Projects, Publications and bibliography |
 | `assets/` | Local photographs, diagrams, chart, and CV PDF for viewing in a new tab |
 | `projects/<slug>/` | Self-contained research project webpages and their own assets, copied unchanged during the build; see [projects/README.md](projects/README.md) |
 
@@ -48,6 +48,6 @@ The optional `scripts/generate_figures.py` regenerates original research diagram
 
 See [SOURCES.md](SOURCES.md) for provenance and figure interpretation. Professional history was drafted from the local English CV dated March 2026 and cross-checked against the public ORCID record. Review the current affiliation, dates, and contact details when updating the site. The published PDF was subsequently replaced with the exact current file explicitly supplied by the user; it is separate from the website’s profile data.
 
-The complete Publications section lives at `index.html#publications`, with all four latest figures, collapsed abstracts and BibTeX, citation copying, Google Scholar and the bibliography download. The lightweight `publications.html` redirect preserves old links, including individual publication bookmarks.
+About presents Projects followed by a compact four-publication overview. The dedicated `publications.html` page contains the latest full-size scientific figures, complete bibliographic information, abstracts, BibTeX, citation copying, search, Google Scholar and bibliography downloads. Both publication views and the downloadable citations are generated from `content/publications.json`. Individual publication anchors remain available on both pages.
 
 The integrity check verifies local resources, fragment links, page landmarks, image descriptions, SVG parsing, bibliography output, and PDF presence. Browser-based desktop/mobile visual verification was unavailable in the authoring session. Responsive rules are included; inspect the pages on desktop and mobile before the first public release.

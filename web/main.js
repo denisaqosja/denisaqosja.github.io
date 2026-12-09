@@ -28,20 +28,21 @@ if (menuToggle && mainNavigation) {
 }
 updateNavigationOffset();
 if (siteHeader && 'ResizeObserver' in window) new ResizeObserver(updateNavigationOffset).observe(siteHeader);
-const publicationsSection = document.querySelector('#publications');
-if (publicationsSection && mainNavigation) {
-  const updateCurrentSection = () => {
-    let target;
-    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { target = null; }
-    const inPublications = target && publicationsSection.contains(target);
-    mainNavigation.querySelectorAll('a[href^="index.html#"]').forEach(anchor => {
-      const current = anchor.getAttribute('href') === (inPublications ? 'index.html#publications' : 'index.html#about');
-      if (current) anchor.setAttribute('aria-current', 'location');
-      else anchor.removeAttribute('aria-current');
+const paperSearch = document.querySelector('#paper-search');
+if (paperSearch) {
+  const papers = [...document.querySelectorAll('#publication-list .publication')];
+  const filterPublications = () => {
+    const terms = paperSearch.value.trim().toLocaleLowerCase('en').split(/\s+/).filter(Boolean);
+    let count = 0;
+    papers.forEach(paper => {
+      paper.hidden = !terms.every(term => paper.dataset.search.includes(term));
+      if (!paper.hidden) count++;
     });
+    document.querySelector('#publication-count').textContent = `${count} ${count === 1 ? 'publication' : 'publications'}`;
+    document.querySelector('#publication-empty').hidden = count !== 0;
   };
-  window.addEventListener('hashchange', updateCurrentSection);
-  updateCurrentSection();
+  paperSearch.addEventListener('input', filterPublications);
+  filterPublications();
 }
 document.querySelectorAll('.copy-citation').forEach(button => {
   button.addEventListener('click', async () => {

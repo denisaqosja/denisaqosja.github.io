@@ -25,7 +25,7 @@ class Page(HTMLParser):
         for attr in ['href','src']:
             if a.get(attr):self.links.append(a[attr])
 pages={p.resolve():Page(p) for p in OUT.rglob('*.html')}
-assert len(list(OUT.glob('*.html')))==4,'Expected three portfolio pages and the publications redirect'
+assert len(list(OUT.glob('*.html')))==4,'Expected four portfolio pages'
 checked=0
 for path,page in pages.items():
     assert page.h1==1 and page.main==1,f'Page landmark structure: {path.name}'
@@ -46,24 +46,33 @@ assert len({p['id'] for p in pubs})==len(pubs)
 for p in pubs:
     assert (OUT/'assets/citations'/f'{p["id"]}.bib').read_text().strip()==p['bibtex']
 home=pages[(OUT/'index.html').resolve()]
-articles=[a for tag,a in home.elements if tag=='article' and 'publication' in a.get('class','').split()]
-assert [a['id'] for a in articles]==[p['id'] for p in pubs],'All publications must appear once on About'
-details=[a for tag,a in home.elements if tag=='details']
+full=pages[(OUT/'publications.html').resolve()]
+previews=[a for tag,a in home.elements if tag=='article' and 'publication-preview' in a.get('class','').split()]
+assert [a['id'] for a in previews]==[p['id'] for p in pubs],'All publications must have an About preview'
+assert not any(tag=='details' or (tag=='button' and 'copy-citation' in a.get('class','').split()) for tag,a in home.elements),'Detailed publication controls belong on Publications'
+assert 'assets/publications.bib' not in home.links
+articles=[a for tag,a in full.elements if tag=='article' and 'publication' in a.get('class','').split()]
+assert [a['id'] for a in articles]==[p['id'] for p in pubs],'All detailed publications must be restored'
+assert all(a.get('data-search') for a in articles),'Publication filtering needs searchable metadata'
+details=[a for tag,a in full.elements if tag=='details']
 assert len(details)==2*len(pubs) and all('open' not in a for a in details),'Abstracts and citations must start collapsed'
-assert len([a for tag,a in home.elements if tag=='button' and 'copy-citation' in a.get('class','').split()])==len(pubs)
+assert len([a for tag,a in full.elements if tag=='button' and 'copy-citation' in a.get('class','').split()])==len(pubs)
 for p in pubs:
     figure=p.get('publication_figure',p)
-    assert any(tag=='img' and urlsplit(a.get('src','')).path=='assets/'+figure['image'] for tag,a in home.elements),'Use the latest publication figures'
-assert any(tag=='a' and a.get('href')=='assets/publications.bib' and 'download' in a for tag,a in home.elements)
-assert not any(tag=='input' and a.get('type')=='search' for tag,a in home.elements)
-for name in ['index.html','cv.html','projects.html']:
+    for page in [home,full]:
+        assert any(tag=='img' and urlsplit(a.get('src','')).path=='assets/'+figure['image'] for tag,a in page.elements),'Use the latest publication figures on both pages'
+    assert p['url'] in home.links and 'https://doi.org/'+p['doi'] in home.links,'Previews need direct paper and DOI links'
+assert any(tag=='a' and a.get('href')=='assets/publications.bib' and 'download' in a for tag,a in full.elements)
+assert (OUT/'assets/publications.bib').read_text().strip()=='\n\n'.join(p['bibtex'] for p in pubs)
+assert 'paper-search' in full.ids and 'publication-count' in full.ids and 'publication-empty' in full.ids
+assert not any(tag=='meta' and a.get('http-equiv')=='refresh' for tag,a in full.elements),'Publications must be a full page, not a redirect'
+for name in ['index.html','cv.html','projects.html','publications.html']:
     page=pages[(OUT/name).resolve()]
-    nav=[a for tag,a in page.elements if tag=='a' and a.get('href')=='index.html#publications']
-    assert nav and all('target' not in a for a in nav),'Publication navigation must stay in the same tab'
-    assert not any(urlsplit(url).path=='publications.html' for url in page.links),'Remove links to the discontinued page'
-redirect=pages[(OUT/'publications.html').resolve()]
-assert not any(tag=='article' for tag,a in redirect.elements),'The old page must not duplicate publications'
-assert any(tag=='meta' and a.get('http-equiv')=='refresh' and a.get('content')=='0;url=index.html#publications' for tag,a in redirect.elements)
-assert any(tag=='link' and a.get('rel')=='canonical' and a.get('href')=='index.html#publications' for tag,a in redirect.elements)
+    nav=[a for tag,a in page.elements if tag=='a' and a.get('href')=='publications.html']
+    assert nav and 'target' not in nav[0],'Main publication navigation must lead to the dedicated page in the same tab'
+assert any(tag=='a' and a.get('href')=='publications.html' and a.get('aria-current')=='page' for tag,a in full.elements)
+source=(OUT/'index.html').read_text()
+assert source.index('About me') < source.index('<h2>Projects</h2>') < source.index('<h2 id="publications-title">Publications</h2>') < source.index('<h2>Background</h2>') < source.index('<h2>Get in touch</h2>')
+assert 'From research to code' not in source and 'Open-source projects' not in source
 assert (OUT/'assets/Denisa-Qosja-CV.pdf').read_bytes().startswith(b'%PDF-')
 print(f'PASS: {len(pages)} pages; {checked} local links, anchors, and assets; SVGs, citations, and CV.')
