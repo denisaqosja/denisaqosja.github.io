@@ -41,7 +41,7 @@ def build(pdf_path):
         png = buffer.getvalue()
     (OUT / 'originals' / 'drone-roc-figure19b.png').write_bytes(png)
     composite = ET.Element(f'{{{SVG_NS}}}svg', {
-        'width': '3600', 'height': '1450', 'viewBox': '0 0 3600 1450',
+        'width': '3600', 'height': '1720', 'viewBox': '0 0 3600 1720',
         'role': 'img', 'aria-labelledby': 'title desc',
     })
     ET.SubElement(composite, f'{{{SVG_NS}}}title', {'id': 'title'}).text = 'Hovering-drone measurement scenario and experimental ROC curves'
@@ -65,14 +65,21 @@ def build(pdf_path):
         + hashlib.sha256(png).hexdigest() + '; supplied scenario PNG SHA-256: '
         + hashlib.sha256(scenario_png).hexdigest()
     )
-    ET.SubElement(composite, f'{{{SVG_NS}}}rect', {'width': '3600', 'height': '1450', 'fill': 'white'})
+    # Split the usable width 40/60, with a small gap and vertical centring.
+    scenario_width, roc_width, canvas_height = 1416, 2124, 1720
+    with Image.open(BytesIO(scenario_png)) as supplied:
+        scenario_height = scenario_width * supplied.height / supplied.width
+    roc_height = roc_width * 1410 / 1785
+    ET.SubElement(composite, f'{{{SVG_NS}}}rect', {'width': '3600', 'height': '1720', 'fill': 'white'})
     ET.SubElement(composite, f'{{{SVG_NS}}}image', {
-        'x': '10', 'y': '37.5', 'width': '1760', 'height': '1375',
+        'x': '10', 'y': f'{(canvas_height - scenario_height) / 2:.3f}',
+        'width': str(scenario_width), 'height': f'{scenario_height:.3f}',
         'preserveAspectRatio': 'xMidYMid meet',
         'href': 'data:image/png;base64,' + base64.b64encode(scenario_png).decode(),
     })
     ET.SubElement(composite, f'{{{SVG_NS}}}image', {
-        'x': '1815', 'y': '20', 'width': '1785', 'height': '1410',
+        'x': '1466', 'y': f'{(canvas_height - roc_height) / 2:.3f}',
+        'width': str(roc_width), 'height': f'{roc_height:.3f}',
         'preserveAspectRatio': 'xMidYMid meet',
         'href': 'data:image/png;base64,' + base64.b64encode(png).decode(),
     })

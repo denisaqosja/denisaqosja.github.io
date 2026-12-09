@@ -94,7 +94,7 @@
     "publication_figure": {
       "image": "publications/detection-scenario-roc.svg",
       "width": 3600,
-      "height": 1450,
+      "height": 1720,
       "alt": "Composite scientific figure: the supplied radar measurement scenario illustration, showing a tripod radar, two vertically aligned hovering drones over grassland and a blue radar beam on the left; the original Figure 19(b) logarithmic ROC plot on the right, with all curves, legend, axes and numerical ticks preserved.",
       "figure_caption": "Left: radar measurement scenario illustration. Right: experimental ROC curves for two hovering drones.",
       "figure_source_url": "https://doi.org/10.1109/TAES.2023.3253469",
