@@ -112,7 +112,7 @@ education = ''
 for degree in background['education']:
     focus = '<p class="degree-focus"><strong>Focus areas:</strong> ' + e(degree['focus']) + '</p>' if degree.get('focus') else ''
     education += f'<article class="academic-entry background-entry"><p class="dates">{e(degree["dates"])}</p><div class="timeline-content"><h3>{e(degree["degree"])}</h3>{entry_affiliation(degree["institution"], degree["location"])}{focus}</div></article>'
-expertise = ''.join(f'<div class="expertise-entry"><dt>{e(category)}</dt><dd>{e(description)}</dd></div>' for category, description in background['expertise'].items())
+expertise = ''.join(f'<div class="expertise-entry"><dt>{e(category)}</dt><dd><ul class="expertise-tags">'+''.join(f'<li>{e(skill)}</li>' for skill in skills)+'</ul></dd></div>' for category, skills in background['expertise'].items())
 cv = heading('Professional experience & technical expertise', 'Professional Background', 'Applied research in radar sensing, signal processing and machine learning.') + f'''<div class="professional-background">
 <section id="experience" class="background-section-block" aria-labelledby="experience-title"><h2 id="experience-title">Professional Experience</h2>
 <article class="featured-role background-entry"><p class="dates">{e(fhr['dates'])}</p><div class="timeline-content"><header><h3>{e(fhr['role'])}</h3><p class="role-institution">{e(fhr['institution'])}</p><p class="role-department">{e(fhr['department'])}</p><p class="role-meta">{e(fhr['location'])}</p></header><p class="role-summary">{e(fhr['summary'])}</p><div class="research-areas">{areas}</div></div></article></section>
