@@ -37,14 +37,16 @@ def heading(kicker, title, intro=''):
 def author_list(items):
     return ', '.join(f'<strong>{e(x)}</strong>' if x == p['name'] else e(x) for x in items)
 def pub_row(x, compact=False, new_tab=False):
-    image_attributes = ' target="_blank" rel="noopener noreferrer"' if new_tab else ''
-    image_hint = ' (opens in a new tab)' if new_tab else ''
+    image_src = 'assets/' + x['image']
+    image_url = image_src + '?v=' + asset_version(image_src)
+    figure_source = link(x['figure_source_url'], x['figure_source_label'], new_tab=True) if x.get('figure_source_url') else ''
+    caption = f'<figcaption>{e(x["figure_caption"])} {figure_source}</figcaption>' if x.get('figure_caption') else ''
     detail = '' if compact else f'''<details class="abstract"><summary>Abstract <span aria-hidden="true">+</span></summary><p>{e(x['abstract'])}</p><p class="small">Summary of the published abstract and paper. {link(x['url'], 'Read the original publication')}.</p></details>
     <details class="citation"><summary>BibTeX</summary><pre id="bib-{x['id']}">{e(x['bibtex'])}</pre><button type="button" class="text-button copy-citation" data-copy="bib-{x['id']}">Copy citation</button></details>'''
     pdf = link(x['pdf'], 'PDF', 'resource-link', new_tab=new_tab) if x.get('pdf') else ''
     project = link(x['project_url'], 'Project', 'resource-link', new_tab=new_tab) if x.get('project_url') else ''
     return f'''<article class="publication" id="{x['id']}" data-search="{e((x['title']+' '+x['topic']+' '+str(x['year'])).lower())}">
-      <a class="pub-image" href="publications.html#{x['id']}" aria-label="Details for {e(x['title'])}{image_hint}"{image_attributes}><img src="assets/{x['image']}" alt="{e(x['alt'])}" width="640" height="400" loading="lazy"></a>
+      <figure class="publication-figure"><a class="pub-image" href="{e(image_url)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size figure for {e(x['title'])} (opens in a new tab)"><img src="{e(image_url)}" alt="{e(x['alt'])}" width="640" height="400" loading="lazy"></a>{caption}</figure>
       <div class="pub-content"><p class="overline">{x['year']} <span>·</span> {e(x['topic'])}</p><h3>{link(x['url'], x['title'], new_tab=new_tab)}</h3>
       <p class="authors">{author_list(x['authors'])}</p><p class="venue">{e(x['venue'])}</p>
       {f'<p class="small">{e(x["note"])}</p>' if x.get('note') else ''}
@@ -75,7 +77,7 @@ home = f'''<section id="about" class="profile" aria-labelledby="name"><div class
 <section class="section background-section"><div><h2>Background</h2><p>I joined Fraunhofer FHR in 2022 after completing my master’s at FAU Erlangen-Nürnberg. My earlier work at Fraunhofer IIS explored synthetic visual data, depth estimation, and image coding.</p>{link('cv.html','Education & experience','section-link',new_tab=True)}</div><div id="contact" class="contact-note"><h2>Get in touch</h2><p>For research discussions and collaboration:</p>{link('mailto:'+p['email'],p['email'],new_tab=True)}<p class="small">{link(p['linkedin'],'LinkedIn',new_tab=True)} · {link(p['orcid'],'ORCID',new_tab=True)}</p></div></section>'''
 render('index.html',p['headline'],home)
 
-publications = heading('Research','Publications','Research on learning from radar signals, generating SAR imagery, and recognising targets.') + f'''<div class="publication-tools"><a href="{p['scholar']}" class="section-link">Google Scholar profile</a><a href="assets/publications.bib" class="section-link" download>Download bibliography</a><label class="search-label" for="paper-search"><span>Filter publications</span><input id="paper-search" type="search" placeholder="Title, topic, or year…" aria-controls="publication-list"></label></div><p class="result-count" id="result-count" role="status">4 publications</p><div id="publication-list">{''.join(pub_row(x) for x in pubs)}</div><p id="no-results" hidden>No publications match your search. Try a title, topic, or year.</p><aside class="source-note">Abstracts are concise summaries written for this website. Paper links lead to the original publications. Method diagrams are illustrative; the SAR generation chart uses values reported in the paper.</aside>'''
+publications = heading('Research','Publications','Research on learning from radar signals, generating SAR imagery, and recognising targets.') + f'''<div class="publication-tools"><a href="{p['scholar']}" class="section-link">Google Scholar profile</a><a href="assets/publications.bib" class="section-link" download>Download bibliography</a><label class="search-label" for="paper-search"><span>Filter publications</span><input id="paper-search" type="search" placeholder="Title, topic, or year…" aria-controls="publication-list"></label></div><p class="result-count" id="result-count" role="status">4 publications</p><div id="publication-list">{''.join(pub_row(x) for x in pubs)}</div><p id="no-results" hidden>No publications match your search. Try a title, topic, or year.</p><aside class="source-note">Abstracts are concise summaries written for this website. Paper links lead to the original publications. Figure captions distinguish original paper panels from schematic illustrations.</aside>'''
 render('publications.html','Publications',publications)
 
 project_content = heading('Selected code & experiments','Projects','A closer look at the methods, data, and code behind my work.')

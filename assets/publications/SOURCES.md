@@ -1,0 +1,36 @@
+# Publication figure sources
+
+Each publication uses one self-contained 640 × 400 SVG. SVG text remains vector-based. Original radar and SAR image pixels are embedded as lossless PNGs, without sharpening, enhancement or invented output. The original source documents are not republished with the website.
+
+## Doppler resolution
+
+- **File:** `doppler-results.svg`
+- **Source:** Qosja, Barth and Wagner, *Enhancing Fourier-based Doppler Resolution with Diffusion Models* (2025), [arXiv:2505.17567v1](https://arxiv.org/pdf/2505.17567v1), Figure 3, page 5.
+- **Use:** The zero-padded FFT and SR3 panels are extracted from the original embedded Figure 3 bitmap. Other panels, numerical tick labels and the colour bar are omitted for a qualitative thumbnail. The two maps are placed in matching frames, with larger vector labels. The caption links to the complete figure and its scales. These are original simulated radar results from the paper, not measured data or new model outputs.
+
+## SAR synthesis
+
+- **File:** `sar-samples.svg`
+- **Source:** Qosja, Wagner and O’Hagan, *SAR Image Synthesis with Diffusion Models* (2024), [arXiv:2405.07776v1](https://arxiv.org/pdf/2405.07776v1), Figure 6, page 5.
+- **Use:** Selected measured MSTAR images and the first generated example for each of M1, T72 and BTR70 are extracted from the PDF's original embedded image panels. The six samples are rearranged in two columns, with larger vector labels. Panel borders, white gutters and the original labels are cropped out. The original image content is preserved.
+
+The optional maintenance command below regenerates these two SVGs from the cited PDF versions. It requires PyMuPDF and Pillow; normal website builds need neither package.
+
+```sh
+python3 scripts/extract_publication_figures.py /path/to/doppler.pdf /path/to/sar.pdf
+```
+
+## Small-target detection measurement setup
+
+- **File:** `measurement-setup.svg`
+- **Source:** Wagner, Johannes, Qosja and Brüggenwirth, *Small Target Detection in a Radar Surveillance System Using Contractive Autoencoders*, [DOI:10.1109/TAES.2023.3253469](https://doi.org/10.1109/TAES.2023.3253469), Sections II-B and III-B. The public [ResearchGate paper](https://www.researchgate.net/publication/369075018_Small_Target_Detection_in_a_Radar_Surveillance_System_Using_Contractive_Autoencoders) was inspected, including the measurement-area photograph (Figure 5).
+- **Source assessment:** The original photograph shows the grassland measurement area, road and corner reflector. It does not show the radar-to-hovering-drone geometry requested for the thumbnail. No suitable complete setup diagram was located in the available local files or public source material.
+- **Use:** Original schematic recreation, explicitly identified in its caption and SVG description. The paper describes a fixed radar and two drones hovering at the same ground position, one above the other. The drawing shows that arrangement, lines of sight, a minimal background and a symbolic ground range R. No numerical distance, drone height or angular scale is invented. The diagram is not to scale, and the radar and drone outlines are generic rather than equipment drawings.
+
+## SAR classification
+
+- **File:** `sar-classification.svg`
+- **Source:** Qosja, Wagner and Brüggenwirth, *Benchmarking Convolutional Neural Network Backbones for Target Classification in SAR* (2023), [DOI:10.1109/RadarConf2351548.2023.10149802](https://doi.org/10.1109/RadarConf2351548.2023.10149802).
+- **Use:** Original conceptual workflow, replacing the site's previous conceptual workflow at a larger label size. It illustrates the comparison of CNN backbones, including ConvNeXt, over three SAR datasets. The image glyph, network layers and output bars are symbolic; they are not dataset samples, an exact network architecture or performance measurements. The caption identifies it as a conceptual overview.
+
+The original paper authors are credited in each publication entry. Captions link directly to their corresponding papers, and thumbnail links open the full-size SVG in a new tab.

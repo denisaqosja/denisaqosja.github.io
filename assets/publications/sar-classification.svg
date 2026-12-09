@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Comparing CNN backbones for SAR target classification</title>
+  <desc id="desc">Conceptual overview, not an experimental result: SAR images from three datasets are processed with CNN backbones, including ConvNeXt, to recognise target classes.</desc>
+  <defs><marker id="flow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m0 0 7 3.5L0 7" fill="none" stroke="#2456c4" stroke-width="1.5"/></marker></defs>
+  <rect width="640" height="400" fill="white"/>
+  <g font-family="Arial, sans-serif" font-size="34" fill="#20262e" text-anchor="middle">
+    <text x="111" y="60">SAR</text><text x="321" y="60">CNNs</text><text x="542" y="60">Classes</text>
+  </g>
+  <g fill="#f6f8fb" stroke="#b6c4d9" stroke-width="3" stroke-linejoin="round">
+    <rect x="38" y="117" width="108" height="140" rx="3"/>
+    <rect x="53" y="135" width="108" height="140" rx="3"/>
+    <rect x="68" y="153" width="108" height="140" rx="3" fill="#edf3ff"/>
+  </g>
+  <g stroke="#65707c" stroke-width="3" fill="none"><path d="m90 251 8-49 14 29 12-55 12 63 17-25"/></g>
+  <g fill="#edf3ff" stroke="#2456c4" stroke-width="3" stroke-linejoin="round">
+    <path d="m264 153 38-21v125l-38 21Z"/><path d="m288 168 38-21v125l-38 21Z"/>
+    <path d="m328 173 24-13v98l-24 13Z"/><path d="m368 184 18-10v75l-18 10Z"/>
+  </g>
+  <g fill="#edf3ff" stroke="#b6c4d9" stroke-width="2">
+    <rect x="485" y="151" width="108" height="28" rx="3"/>
+    <rect x="485" y="201" width="108" height="28" rx="3"/>
+    <rect x="485" y="251" width="108" height="28" rx="3"/>
+  </g>
+  <rect x="485" y="201" width="83" height="28" rx="3" fill="#2456c4"/>
+  <path d="M190 216h51m162 0h59" stroke="#2456c4" stroke-width="3" marker-end="url(#flow)"/>
+  <g font-family="Arial, sans-serif" font-size="29" fill="#65707c" text-anchor="middle">
+    <text x="111" y="352">3 datasets</text><text x="321" y="352">ConvNeXt</text><text x="542" y="352">Target type</text>
+  </g>
+</svg>
