@@ -93,41 +93,37 @@
   ],
   "expertise": {
     "Digital & Statistical Signal Processing": [
-      "Digital and statistical signal processing",
-      "FFT",
-      "Spectral estimation",
-      "Digital filtering",
-      "Matched filtering",
-      "Time–frequency analysis (STFT, wavelets)",
-      "Image and video signal processing"
+      "Digital & matched filtering",
+      "Fourier analysis & spectral estimation",
+      "Time-frequency analysis (STFT, wavelets)",
+      "Statistical signal analysis",
+      "Image & video signal processing"
     ],
     "Radar Systems & Algorithms": [
       "Radar operating principles",
       "Electromagnetic wave propagation",
       "Radar waveforms",
+      "Radar signal modelling & simulation",
       "Range–Doppler processing",
+      "Radar resolution & ambiguities",
       "CFAR detection",
-      "Micro-Doppler analysis",
-      "Radar performance evaluation"
+      "Micro-Doppler analysis"
     ],
     "Machine Learning & Computer Vision": [
-      "CNNs",
-      "Transformers",
+      "Deep learning architectures (CNNs, Transformers, Autoencoders)",
       "Complex-valued neural networks",
-      "Generative models (GANs, diffusion models)",
-      "Classification & Detection",
-      "Semantic segmentation",
+      "Generative modelling (Diffusion Models, Flow Matching)",
+      "Classification, detection & segmentation",
+      "Signal & image reconstruction",
       "Multimodal learning",
       "Transfer learning"
     ],
     "Machine Learning Engineering": [
-      "Reproducible training pipelines",
-      "Memory-efficient data loading",
-      "Model optimisation",
-      "GPU computing",
-      "Experiment tracking (TensorBoard, Weights & Biases)",
-      "Model evaluation",
-      "Performance benchmarking"
+      "Data processing & reproducible training pipelines",
+      "GPU-accelerated & mixed-precision training",
+      "Hyperparameter tuning",
+      "Experiment tracking",
+      "Model evaluation & benchmarking"
     ],
     "Programming Languages": [
       "Python",
@@ -143,8 +139,7 @@
       "Git",
       "Linux",
       "Docker",
-      "Conda",
-      "CUDA"
+      "Conda"
     ]
   }
 }
