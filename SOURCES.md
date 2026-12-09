@@ -41,3 +41,9 @@ Project-to-publication links indicate related research, not a claim that a repos
 - [Mario Qosja’s homepage](https://qosmar.github.io/) informed an earlier header revision. The current design follows the newer references above.
 
 All site markup and CSS are independently implemented. The references’ biographical text and research content are not included.
+
+## Professional Background page revision
+
+The page uses `content/background.json` for its professional experience and expertise narrative. The FHR title, department, four thematic descriptions, Master’s focus areas and five expertise categories were supplied directly by the user. Employment responsibilities were cross-checked against the current published `Resume_DenisaQosja.pdf`; the IIS Student Assistant period is November 2020–September 2021 and the Research Intern period is July–October 2020. These current-CV dates supersede the older initial website entries. The FAU student role is omitted as requested.
+
+Research links point to the existing small-target detection, SAR classification and Doppler enhancement publication entries, and the verified local drone behaviour recognition and SAR synthesis project pages. The links provide demonstrations and scientific context. The personal Sentinel-2 segmentation and radar simulation repositories are not attributed to FHR. No unpublished multimodal project page is linked. The downloadable CV and individual project pages are preserved unchanged.

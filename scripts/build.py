@@ -88,7 +88,25 @@ for x in projects:
     project_content += f'''<article id="{x['id']}" class="project-detail"><div class="project-heading"><p class="eyebrow">{e(x['subtitle'])}</p><h2>{e(x['title'])}</h2>{tags(x['tags'])}</div><div class="project-body"><div><h3>Abstract</h3><p>{e(x['abstract'])}</p><h3 class="subheading">What’s inside</h3><ul class="feature-list">{''.join('<li>'+e(d)+'</li>' for d in x['details'])}</ul><div class="resource-links">{link(x['project_url'],'Project webpage','button') if x.get('project_url') else ''}{link(x['repo'],'View repository','resource-link' if x.get('project_url') else 'button')}{link(x['results'],'Reconstruction visualizations','resource-link') if x.get('results') else ''}</div></div><figure class="project-figure"><a href="{e(image_src)}" aria-label="Open full-size visualization: {e(x['title'])}"><img src="{e(image_src)}" alt="{e(x['alt'])}" width="{x.get('image_width',840)}" height="{x.get('image_height',520)}" loading="lazy"></a><figcaption>{e(x['caption'])}</figcaption></figure></div>{related}{interactive}</article>'''
 render('projects.html','Projects',project_content)
 
-cv = heading('Career & education','Professional Background','My path through signal processing, machine learning, and radar research.') + f'''<div class="cv-preview"><div><h2>CV at a glance</h2><p>Experience, education, selected publications, and technical skills.</p></div>{link('assets/Denisa-Qosja-CV.pdf','View CV (PDF)','button',new_tab=True)}</div><section id="experience" class="section"><h2>Work experience</h2>{timeline(p['experience'])}</section><section id="education" class="section"><h2>Education</h2>{timeline(p['education'],True)}</section><section class="section"><h2>Publications</h2><p>Explore the complete publication list, paper links, and downloadable citations.</p>{link('publications.html','View publications','section-link')}</section><section id="skills" class="section"><h2>Technical skills</h2><dl class="skills">{''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k,v in p['skills'].items())}</dl></section>'''
+background = read('background')
+fhr = background['fhr']
+areas = ''
+for area in fhr['areas']:
+    references = '<p class="research-links">' + '<span aria-hidden="true"> · </span>'.join(link(ref['url'], ref['label']) for ref in area['links']) + '</p>' if area['links'] else ''
+    areas += f'<div class="research-area"><h4>{e(area["title"])}</h4><p>{e(area["description"])}</p>{references}</div>'
+earlier = ''.join(f'<article class="earlier-role"><h3>{e(role["role"])}</h3><p class="role-institution">{e(role["institution"])}</p><p class="role-meta">{e(role["location"])}<span aria-hidden="true"> | </span>{e(role["dates"])}</p><p>{e(role["description"])}</p></article>' for role in background['earlier'])
+education = ''
+for degree in background['education']:
+    focus = '<p class="degree-focus"><strong>Focus areas:</strong> ' + e(degree['focus']) + '</p>' if degree.get('focus') else ''
+    education += f'<article class="academic-entry"><h3>{e(degree["degree"])}</h3><p class="role-institution">{e(degree["institution"])}</p><p class="role-meta">{e(degree["location"])}<span aria-hidden="true"> | </span>{e(degree["dates"])}</p>{focus}</article>'
+expertise = ''.join(f'<div class="expertise-entry"><dt>{e(category)}</dt><dd>{e(description)}</dd></div>' for category, description in background['expertise'].items())
+cv = heading('Professional experience & technical expertise', 'Professional Background', 'Applied research in radar sensing, signal processing and machine learning.') + f'''<div class="professional-background">
+<section id="experience" class="background-section-block" aria-labelledby="experience-title"><h2 id="experience-title">Professional Experience</h2>
+<article class="featured-role"><header><p class="role-meta">{e(fhr['dates'])}</p><h3>{e(fhr['role'])}</h3><p class="role-institution">{e(fhr['institution'])}</p><p class="role-department">{e(fhr['department'])}</p><p class="role-meta">{e(fhr['location'])}</p></header><p class="role-summary">{e(fhr['summary'])}</p><div class="research-areas">{areas}</div></article></section>
+<section class="background-section-block" aria-labelledby="earlier-title"><h2 id="earlier-title">Earlier Professional Experience</h2>{earlier}</section>
+<section id="education" class="background-section-block" aria-labelledby="education-title"><h2 id="education-title">Education</h2>{education}</section>
+<section id="skills" class="background-section-block" aria-labelledby="expertise-title"><h2 id="expertise-title">Technical Expertise</h2><dl class="expertise-list">{expertise}</dl></section>
+</div>'''
 render('cv.html','Professional Background',cv)
 shutil.copytree(ROOT/'assets',OUT/'assets',dirs_exist_ok=True)
 shutil.copytree(ROOT/'web',OUT/'assets',dirs_exist_ok=True)

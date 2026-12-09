@@ -28,7 +28,8 @@ Publishing setup follows [GitHub’s Pages documentation](https://docs.github.co
 
 | File | Purpose |
 | --- | --- |
-| `content/profile.json` | User-authored About paragraphs, headline, links, work history, education, skills |
+| `content/profile.json` | Homepage biography, headline, profile links and keywords |
+| `content/background.json` | Professional Background page: FHR research areas, earlier roles, education and technical expertise |
 | `content/publications.json` | Publication metadata, summaries, links, BibTeX |
 | `content/projects.json` | Project abstracts, repository links, descriptions, figures |
 | `web/styles.css` | Typography, colors, responsive layouts, print styles |
