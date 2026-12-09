@@ -92,13 +92,15 @@
     "figure_source_url": "https://doi.org/10.1109/TAES.2023.3253469",
     "figure_source_label": "Based on the paper",
     "publication_figure": {
-      "image": "publications/measurement-setup.svg",
-      "width": 640,
-      "height": 400,
-      "alt": "Scientific schematic of a fixed radar observing two drones hovering at the same ground position, one above the other, with lines of sight and a symbolic ground range R. No numerical distance or height is implied.",
-      "figure_caption": "Radar measurement setup with two hovering drones. Schematic recreation; not to scale. R is symbolic.",
+      "image": "publications/detection-scenario-roc.svg",
+      "width": 3600,
+      "height": 1450,
+      "alt": "Composite scientific figure: a schematic ground-based scanning radar and two vertically aligned hovering drones over grassland on the left; the original Figure 19(b) logarithmic ROC curves for measured two-drone data on the right, with all four curves, legend, axes and numerical ticks preserved. No observation direction or measurement distance is shown.",
+      "figure_caption": "Left: schematic radar measurement scenario. Right: experimental ROC curves for two hovering drones.",
       "figure_source_url": "https://doi.org/10.1109/TAES.2023.3253469",
-      "figure_source_label": "Based on Wagner et al., Sections II-B and III-B."
+      "figure_source_label": "Wagner et al., Figure 19(b).",
+      "figure_credit": "© 2023 the authors. ROC plot extracted unchanged; scenario is a schematic, not to scale.",
+      "figure_license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   },
   {
