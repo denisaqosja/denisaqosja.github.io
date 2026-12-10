@@ -74,6 +74,19 @@
 #publication-list>.publication:first-child{border-top:0;padding-top:6px}
 .pub-content{min-width:0}
 
+/* About-page project cards; dedicated project layouts remain independent. */
+.home-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:32px 28px}
+.home-project-card{min-width:0;display:flex;flex-direction:column}
+.home-project-visual{display:grid;place-items:center;width:100%;aspect-ratio:8/5;padding:8px;overflow:hidden;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.home-project-visual:hover{border-color:var(--blue)}
+.home-project-visual img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.home-project-copy{display:flex;flex-direction:column;flex:1;min-width:0;padding:16px 2px 0}
+.home-project-copy .home-project-area{margin:0 0 7px;font-size:.75rem;line-height:1.5;color:var(--muted)}
+.home-project-copy h3{margin:0 0 9px;font-size:1.125rem;line-height:1.45;font-weight:600}
+.home-project-copy .home-project-description{margin:0;font-size:.9375rem;line-height:1.65;color:#435563}
+.home-project-link{align-self:start;margin-top:auto;padding-top:14px;font-size:.875rem;font-weight:500;line-height:1.5}
+@media(max-width:600px){.home-project-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:30px}.home-project-copy{padding-top:14px}}
+
 /* Compact publication previews share the project's title and link scale. */
 .publication-preview{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start;padding:18px 0;border-top:1px solid var(--rule)}
 .publication-preview:first-child{border-top:0;padding-top:0}

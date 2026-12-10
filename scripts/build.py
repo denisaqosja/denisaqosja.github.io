@@ -36,6 +36,15 @@ def heading(kicker, title, intro=''):
     return f'<header class="page-heading"><p class="eyebrow">{kicker}</p><h1>{title}</h1>' + (f'<p class="lede">{intro}</p>' if intro else '') + '</header>'
 def author_list(items):
     return ', '.join(f'<strong>{e(x)}</strong>' if x == p['name'] else e(x) for x in items)
+def featured_project_card(featured):
+    project = next(x for x in projects if x['id'] == featured['project_id'])
+    destination = project.get('project_url') or ('projects.html#' + project['id'])
+    image_src = 'assets/' + featured['image']
+    image_url = image_src + '?v=' + asset_version(image_src)
+    title_id = 'featured-' + project['id']
+    return f'''<article class="home-project-card" aria-labelledby="{title_id}">
+    <a class="home-project-visual" href="{e(image_url)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size scientific figure for {e(project['title'])} (opens in a new tab)"><img src="{e(image_url)}" width="{featured['width']}" height="{featured['height']}" alt="{e(featured['alt'])}" loading="lazy" decoding="async"></a>
+    <div class="home-project-copy"><p class="home-project-area">{e(featured['area'])}</p><h3 id="{title_id}">{e(project['title'])}</h3><p class="home-project-description">{e(featured['description'])}</p><a class="home-project-link" href="{e(destination)}" target="_blank" rel="noopener noreferrer" aria-label="View project: {e(project['title'])} (opens in a new tab)">View project<span class="sr-only"> (opens in a new tab)</span></a></div></article>'''
 def pub_preview(x):
     figure = x.get('publication_figure', x)
     image_src = 'assets/' + figure['image']
@@ -82,7 +91,7 @@ def render(file, title, content):
 <footer class="site-footer container"><span>© 2026 Denisa Qosja</span><div>{link(p['scholar'],'Google Scholar')}{link(p['github'],'GitHub')}{link(p['orcid'],'ORCID')}</div></footer><p class="sr-only" id="announcement" role="status" aria-live="polite"></p></body></html>''')
 
 home = f'''<section id="about" class="profile" aria-labelledby="name"><div class="profile-heading"><p class="eyebrow">About me</p><h1 id="name">{e(p['name'])}</h1><p class="profile-role">{e(p['headline'])}<span aria-hidden="true"> · </span>{link('https://www.fhr.fraunhofer.de/en.html',p['affiliation'],new_tab=True)}</p></div><img class="profile-photo" src="assets/denisa-qosja.jpg" alt="Portrait of Denisa Qosja" width="640" height="720" fetchpriority="high"><div class="profile-bio">{''.join('<p>'+e(paragraph)+'</p>' for paragraph in p['about'])}</div><div id="research" class="profile-keywords" aria-label="Research keywords">{tags(p['interests'])}</div><div class="profile-meta"><nav class="profile-resources" aria-label="Profile links">{profile_icon('mailto:'+p['email'],'Email',new_tab=True)}{profile_icon(p['scholar'],'Google Scholar',new_tab=True)}{profile_icon(p['github'],'GitHub',new_tab=True)}{profile_icon(p['linkedin'],'LinkedIn',new_tab=True)}{profile_icon('assets/Denisa-Qosja-CV.pdf','CV',new_tab=True)}</nav></div></section>
-<section class="section"><div class="section-title"><div><h2>Projects</h2></div>{link('projects.html','Explore projects','section-link',new_tab=True)}</div><div class="project-index">{''.join(f'<a href="{e(x.get("project_url") or ("projects.html#"+x["id"]))}" target="_blank" rel="noopener noreferrer"><h3>{e(x["title"])}</h3><p>{e(x["subtitle"])}</p><span>View project<span class="sr-only"> (opens in a new tab)</span></span></a>' for x in projects)}</div></section>
+<section id="featured-projects" class="section"><div class="section-title"><div><h2>Projects</h2></div>{link('projects.html','Explore projects','section-link',new_tab=True)}</div><div class="home-project-grid">{''.join(featured_project_card(x) for x in read('featured_projects'))}</div></section>
 <section id="publications" class="section" aria-labelledby="publications-title"><div class="section-title"><h2 id="publications-title">Publications</h2>{link('publications.html','Explore publications','section-link',new_tab=True)}</div><div class="publication-previews">{''.join(pub_preview(x) for x in pubs)}</div></section>
 <section class="section background-section"><div><h2>Background</h2><p>I joined Fraunhofer FHR in 2022 after completing my master’s at FAU Erlangen-Nürnberg. My earlier work at Fraunhofer IIS explored synthetic visual data, depth estimation, and image coding.</p>{link('cv.html','Education & experience','section-link',new_tab=True)}</div><div id="contact" class="contact-note"><h2>Get in touch</h2><p>For research discussions and collaboration:</p>{link('mailto:'+p['email'],p['email'],new_tab=True)}<p class="small">{link(p['linkedin'],'LinkedIn',new_tab=True)} · {link(p['orcid'],'ORCID',new_tab=True)}</p></div></section>'''
 render('index.html',p['headline'],home)

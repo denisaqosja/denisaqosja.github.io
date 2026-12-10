@@ -1,0 +1,18 @@
+# Scientific figures for the About-page project cards
+
+These previews use only the author's existing project assets. They do not generate or approximate scientific data. The dedicated Projects page and individual project websites are unchanged. Each preview opens at full size from its About-page image link.
+
+- **Complex-valued neural networks:** original magnitude reconstruction results from [ComplexValuedNN](https://github.com/denisaqosja/ComplexValuedNN/blob/2e553efe81d0a780604963a1c6ec68bd40740713/Results.md). The first original/reconstructed example is selected from the complete native 1800 × 750 results PNG. Two complete 450 × 375 panels are moved side by side, retaining original titles, numerical axes and colour bars. No source pixels or values are changed. The complete original is stored under `originals/complex-magnitude.png`.
+- **Sentinel-2 semantic segmentation:** [the project's original dataset figure](https://github.com/denisaqosja/Sentinel_SEN12MS_Segmentation/blob/98aac6add711a3ca0697f86065d72424d563ba86/resources/figures/dfc_samples_masks.png). The BlackForest training sample's RGB image and corresponding DFC2020 ground-truth mask are placed side by side, followed by the complete original class legend. The source PNG's original class colours and class identifiers are preserved. These are dataset annotations, **not model predictions**. The public source's palette differs from a later local export; its matching original legend is used without recolouring. New vector headings only identify the RGB image and ground truth. The complete source is stored under `originals/sentinel-dfc-samples.png`.
+- **Radar signal processing:** the original 1249 × 790 PNG output stored in cell 6, output 0 of [visualize_targets.ipynb](https://github.com/denisaqosja/RadarSignalProcessing/blob/0168f15f10f5b515be7a2a1fe2e09580e55d4fd9/notebooks/visualize_targets.ipynb). The PNG is decoded from the notebook without rerunning the simulation, redrawing plots, resampling, cropping or recompressing. All target parameters, range curves, Doppler bars, axes and original text remain. The notebook's waveform examples were also inspected; the target-motion and Doppler output was selected for its overview of the simulated scenario.
+- **Drone behaviour recognition:** complete original project SVGs [tangential-type-and-phase-en.svg](../../projects/drone-behaviour-recognition/assets/figures/spectrograms/tangential-type-and-phase-en.svg) and [poster-multi-task-framework.svg](../../projects/drone-behaviour-recognition/assets/figures/methodology/poster-multi-task-framework.svg). The first shows the time–frequency signal with ground-truth manoeuvre and phase labels; the second shows the multi-task recognition approach. Both original SVG documents are embedded byte-for-byte, with their original aspect ratios and vector annotations. No new predictions, measurements or model results are introduced.
+
+`source-manifest.json` records exact source commits, source hashes and crop coordinates. Native pixel crops are saved losslessly inside the SVGs. Sources are reused at the author's explicit request. Each figure retains scientific context in its accessible description.
+
+To regenerate the three composites from the retained native source PNGs and existing drone project SVGs:
+
+```sh
+python3 scripts/build_home_project_figures.py
+```
+
+This optional maintenance step requires Pillow; the normal site build has no additional dependencies. The radar PNG remains its original notebook output. About-card descriptions, research labels and preview metadata live in `content/featured_projects.json`; the separate `content/projects.json` continues to supply the unchanged dedicated Projects page.

@@ -1,0 +1,38 @@
+[
+  {
+    "project_id": "complex-valued",
+    "area": "Radar reconstruction",
+    "description": "Reconstructing radar range–Doppler maps with complex-valued U-Nets that retain magnitude and phase information, supported by real-valued baselines and evaluation of reconstruction fidelity on measured radar data.",
+    "image": "home-projects/complex-reconstruction.svg",
+    "width": 900,
+    "height": 375,
+    "alt": "Original and complex-valued U-Net reconstructed radar magnitude maps, with the original numerical axes and colour bars."
+  },
+  {
+    "project_id": "sentinel-segmentation",
+    "area": "Remote sensing",
+    "description": "Adapting DINOv3 and SegFormer for Sentinel-2 land-cover segmentation using DFC2020 annotations, with reflectance preprocessing, paired augmentation and geographically separated training and validation regions.",
+    "image": "home-projects/sentinel-ground-truth.svg",
+    "width": 1100,
+    "height": 660,
+    "alt": "Sentinel-2 RGB imagery and its corresponding DFC2020 ground-truth land-cover mask for a BlackForest training sample, with the original class legend; these are annotations, not model predictions."
+  },
+  {
+    "project_id": "radar-simulation",
+    "area": "Radar simulation",
+    "description": "Simulating a configurable pulse-radar processing chain in PyTorch, from chirp generation and free-space propagation to receiver processing, with notebooks examining target motion and Doppler shifts.",
+    "image": "home-projects/radar-targets.png",
+    "width": 1249,
+    "height": 790,
+    "alt": "Original radar simulation notebook output showing target range evolution, a target trajectory, Doppler frequency shifts and the simulated target parameters."
+  },
+  {
+    "project_id": "drone-behaviour-recognition",
+    "area": "Radar perception",
+    "description": "Recognising drone manoeuvres and flight phases jointly from simulated radar micro-Doppler spectrograms using multi-task learning, with ResNet18, temporal convolutional and convolutional transformer models.",
+    "image": "home-projects/drone-behaviour.svg",
+    "width": 1030,
+    "height": 628,
+    "alt": "Original drone micro-Doppler spectrogram with ground-truth manoeuvre and phase labels, above the project's multi-task classification framework."
+  }
+]

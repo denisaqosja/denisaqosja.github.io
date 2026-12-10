@@ -1,0 +1,86 @@
+{
+  "complex": {
+    "repository": "denisaqosja/ComplexValuedNN",
+    "commit": "2e553efe81d0a780604963a1c6ec68bd40740713",
+    "path": "experiments/exp_complex-valued-UNet_2025-11-13_08-55-14/results/magnitude_imgs.png",
+    "source_size": [
+      1800,
+      750
+    ],
+    "crops": [
+      [
+        0,
+        0,
+        450,
+        375
+      ],
+      [
+        0,
+        375,
+        450,
+        750
+      ]
+    ],
+    "layout": "Original/reconstructed first sample placed side by side, retaining original annotations.",
+    "source_png_sha256": "58a40f08fc8f407b59d835c4a74c1f1c179575cb741969d7eda1735d2c9d922d"
+  },
+  "sentinel": {
+    "repository": "denisaqosja/Sentinel_SEN12MS_Segmentation",
+    "commit": "98aac6add711a3ca0697f86065d72424d563ba86",
+    "path": "resources/figures/dfc_samples_masks.png",
+    "source_size": [
+      2520,
+      1440
+    ],
+    "crops": [
+      [
+        156,
+        143,
+        685,
+        671
+      ],
+      [
+        156,
+        711,
+        685,
+        1240
+      ]
+    ],
+    "sample": "BlackForest, spring, p1449, training",
+    "interpretation": "DFC2020 ground truth, not a model prediction.",
+    "legend_crop": [
+      494,
+      1325,
+      2024,
+      1403
+    ],
+    "source_png_sha256": "9f7fb6c4c4899e1903885f00a95c49da020ced9d00bacfe968890b12d8cc3351"
+  },
+  "radar": {
+    "repository": "denisaqosja/RadarSignalProcessing",
+    "commit": "0168f15f10f5b515be7a2a1fe2e09580e55d4fd9",
+    "path": "notebooks/visualize_targets.ipynb",
+    "cell_index": 6,
+    "output_index": 0,
+    "mime": "image/png",
+    "size": [
+      1249,
+      790
+    ],
+    "extraction": "Original stored notebook output decoded without rerunning the simulation or recompressing the PNG.",
+    "source_png_sha256": "c55b0cc2b0ed0eb2339dd4e08070dd9d90a209f3e677e80a3f054ab694c715d5"
+  },
+  "drone": {
+    "repository": "denisaqosja/denisaqosja.github.io",
+    "source_commit": "2d33d7d7e9f41939cd9eed1581db06f4f3260b13",
+    "paths": [
+      "projects/drone-behaviour-recognition/assets/figures/spectrograms/tangential-type-and-phase-en.svg",
+      "projects/drone-behaviour-recognition/assets/figures/methodology/poster-multi-task-framework.svg"
+    ],
+    "layout": "Complete, unchanged SVGs stacked with a small gap. Spectrogram labels are ground truth.",
+    "source_sha256": {
+      "projects/drone-behaviour-recognition/assets/figures/spectrograms/tangential-type-and-phase-en.svg": "ec8ea0ee00f1efb64607c9dbb9470947be18864c2d373e77311d1e59d4d14a98",
+      "projects/drone-behaviour-recognition/assets/figures/methodology/poster-multi-task-framework.svg": "c31108955c31af97bc8fd46f35e6cb192c069e729f832e6f604e67449d844536"
+    }
+  }
+}
