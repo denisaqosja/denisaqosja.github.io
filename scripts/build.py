@@ -115,10 +115,7 @@ render('projects.html','Projects',project_content)
 
 background = read('background')
 fhr = background['fhr']
-areas = ''
-for area in fhr['areas']:
-    references = '<p class="research-links">' + '<span aria-hidden="true"> · </span>'.join(link(ref['url'], ref['label'], new_tab=True) for ref in area['links']) + '</p>' if area['links'] else ''
-    areas += f'<div class="research-area"><h4>{e(area["title"])}</h4><p>{e(area["description"])}</p>{references}</div>'
+areas = '<ul class="research-activities">' + ''.join(f'<li><strong>{e(area["title"])}:</strong> {e(area["description"])}</li>' for area in fhr['areas']) + '</ul>'
 def entry_affiliation(institution, location):
     return f'<p class="entry-affiliation"><span class="role-institution">{e(institution)}</span><span class="role-meta">{e(location)}</span></p>'
 def earlier_role(role):
@@ -133,7 +130,7 @@ for degree in background['education']:
 expertise = ''.join(f'<div class="expertise-entry"><dt>{e(category)}</dt><dd><ul class="expertise-tags">'+''.join(f'<li>{e(skill)}</li>' for skill in skills)+'</ul></dd></div>' for category, skills in background['expertise'].items())
 cv = heading('Professional experience & technical expertise', 'Professional Background', 'Applied research in radar sensing, signal processing and machine learning.') + f'''<div class="professional-background">
 <section id="experience" class="background-section-block" aria-labelledby="experience-title"><h2 id="experience-title">Professional Experience</h2>
-<article class="featured-role background-entry"><p class="dates">{e(fhr['dates'])}</p><div class="timeline-content"><header><h3>{e(fhr['role'])}</h3><p class="role-institution">{e(fhr['institution'])}</p><p class="role-department">{e(fhr['department'])}</p><p class="role-meta">{e(fhr['location'])}</p></header><p class="role-summary">{e(fhr['summary'])}</p><div class="research-areas">{areas}</div></div></article></section>
+<article class="featured-role background-entry"><p class="dates">{e(fhr['dates'])}</p><div class="timeline-content"><header><h3>{e(fhr['role'])}</h3><p class="role-institution">{e(fhr['institution'])}</p><p class="role-department">{e(fhr['department'])}</p><p class="role-meta">{e(fhr['location'])}</p></header><p class="role-summary">{e(fhr['summary'])}</p>{areas}</div></article></section>
 <section class="background-section-block" aria-labelledby="earlier-title"><h2 id="earlier-title">Earlier Professional Experience</h2>{earlier}</section>
 <section id="education" class="background-section-block" aria-labelledby="education-title"><h2 id="education-title">Education</h2>{education}</section>
 <section id="skills" class="background-section-block" aria-labelledby="expertise-title"><h2 id="expertise-title">Technical Expertise</h2><dl class="expertise-list">{expertise}</dl></section>

@@ -8,47 +8,36 @@
     "summary": "Focus on machine learning for radar: small-target detection, SAR target classification, complex-valued radar data reconstruction, diffusion-based resolution enhancement, and synthetic data generation.",
     "areas": [
       {
-        "title": "Radar Signal Processing and Target Detection",
-        "description": "Investigation of radar signal processing and learning-based approaches for detecting weak targets in challenging clutter environments. Research involved range–Doppler processing, background modelling and the development of autoencoder-based target detection methods.",
-        "links": [
-          {
-            "url": "index.html#small-target-detection",
-            "label": "Small-target detection publication"
-          }
-        ]
+        "title": "Radar signal processing and modelling",
+        "description": "Built processing pipelines for radar signals, including range–Doppler processing, time–frequency analysis, micro-Doppler extraction and conventional target detection techniques (CFAR)."
       },
       {
-        "title": "Radar-Based Target Type and Behaviour Recognition",
-        "description": "Development of deep learning methods for radar-based target recognition, including SAR target classification and drone flight behaviour recognition using micro-Doppler signatures. Particular emphasis was placed on time–frequency representations, temporal modelling, multi-task learning and model interpretability.",
-        "links": [
-          {
-            "url": "projects/drone-behaviour-recognition/",
-            "label": "Drone Behaviour Recognition project"
-          },
-          {
-            "url": "index.html#sar-classification",
-            "label": "SAR target classification publication"
-          }
-        ]
+        "title": "Small-target detection",
+        "description": "Investigated change detection based on autoencoder architectures to detect small targets, including drones and pedestrians."
       },
       {
-        "title": "Generative Models and Radar Signal Enhancement",
-        "description": "Investigation of generative modelling techniques for enhancing resolution in range–Doppler maps and generating synthetic training data. Research included diffusion-based Doppler resolution enhancement, synthetic SAR image generation and complex-valued neural networks for radar signal reconstruction.",
-        "links": [
-          {
-            "url": "projects/sar-synthesis/",
-            "label": "SAR Image Synthesis project"
-          },
-          {
-            "url": "index.html#doppler-diffusion",
-            "label": "Doppler Resolution Enhancement publication"
-          }
-        ]
+        "title": "Target classification and behaviour recognition",
+        "description": "Used CNN and Transformer architectures for SAR target classification and micro-Doppler-based drone manoeuvre and motion-phase recognition, achieving an F1-score of approximately 96% for behaviour recognition."
       },
       {
-        "title": "Multimodal Learning and Remote Sensing",
-        "description": "Investigation of complementary information from optical and SAR imagery through cross-modal learning and generative modelling, including optical-to-SAR image translation.",
-        "links": []
+        "title": "Radar resolution enhancement",
+        "description": "Improved range–Doppler resolution under reduced bandwidth and observation time, achieving a fourfold bandwidth reduction while maintaining a reconstruction SNR of approximately 27 dB on measured radar data."
+      },
+      {
+        "title": "Complex-valued signal reconstruction",
+        "description": "Designed a complex-valued neural network architecture for range–Doppler map reconstruction with phase preservation, achieving a phase error standard deviation of approximately 0.02 rad."
+      },
+      {
+        "title": "Synthetic data generation",
+        "description": "Generated synthetic SAR images and explored their use for training data augmentation, achieving an approximately 20% reduction in classification error on measured SAR imagery."
+      },
+      {
+        "title": "Cross-modal learning",
+        "description": "Investigated optical–SAR image translation using shared latent representations and generative models."
+      },
+      {
+        "title": "Algorithm performance evaluation",
+        "description": "Evaluated proposed algorithms against conventional radar processing and machine learning methods on simulated and measured data using ROC analysis, reconstruction quality metrics and classification metrics."
       }
     ]
   },

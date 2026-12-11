@@ -19,6 +19,9 @@
 .role-department{font-size:1rem;line-height:1.6;margin-top:3px}
 .role-meta{font-size:.875rem;line-height:1.6;color:var(--muted);margin-top:5px}
 .role-summary{font-size:1rem;line-height:1.75;margin-top:18px}
+.featured-role .research-activities{margin:18px 0 0;padding-left:1.25rem;font-size:1rem;line-height:1.7}
+.featured-role .research-activities li+li{margin-top:10px}
+.featured-role .research-activities strong{font-weight:600}
 .research-area{margin-top:20px}
 .research-area h4{font-size:1rem;font-weight:600;line-height:1.5;margin:0 0 6px;color:var(--ink)}
 .research-area>p{font-size:1rem;line-height:1.75;margin:0}
